@@ -1,0 +1,27 @@
+name: probe
+# Read-only check of which AWS services the organisation allows in which region (aws/probe_regions.py).
+on:
+  push:
+    branches: [main]
+    paths: ["aws/probe*", ".github/workflows/probe.yml"]
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "boto3>=1.40.30"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "arn:aws:iam::024196520992:role/onboard-desk-github", aws-region: eu-north-1 }
+      - run: python aws/probe_regions.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/aws/probe.json && git commit -q -m "Region probe results [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
