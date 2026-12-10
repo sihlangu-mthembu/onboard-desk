@@ -26,7 +26,9 @@ for t in json.load(open(f"{out}/truth_all.json")):
     checks = [(extract.grounded("account_number", acct, words)[0], True),
               (extract.grounded("account_number", wrong, words)[0], False),
               (extract.grounded("account_holder", b["account_holder"], words)[0], True),
-              (extract.grounded("account_holder", "Nomvula Tshabalala", words)[0], False)]
+              (extract.grounded("account_holder", "Nomvula Tshabalala", words)[0], False),
+              (extract.grounded("account_number", f"{acct[:4]} {acct[4:7]} {acct[7:]}", words)[0], True),
+              (extract.grounded("account_holder", b["account_holder"][:-1], words)[0], False)]  # clipped name
     for got, want in checks:
         fails += got != want
 print("grounding:", "ok" if not fails else f"{fails} wrong")

@@ -36,7 +36,8 @@ mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None  # noqa: E731
 
 # ---- 1. packs ----
 OUT = "synth/out"
-subprocess.run([sys.executable, "synth/generate.py", OUT, str(N), "7", TODAY], check=True)
+SEED = os.environ.get("EVAL_SEED", "11")  # run 2 used seed 7; thresholds were set from it, so later runs use new packs
+subprocess.run([sys.executable, "synth/generate.py", OUT, str(N), SEED, TODAY], check=True)
 truths = json.load(open(f"{OUT}/truth_all.json"))
 for t in truths:
     cid = f"{RUN}-{t['case_id']}"
@@ -202,7 +203,7 @@ summary = {
     "median_extraction_seconds": statistics.median(secs) if secs else None,
     "model_tokens": {"input": tok_in, "output": tok_out},
     "assistant_tests_passed": f"{sum(a['pass'] for a in assistant)}/{len(assistant)}",
-    "run": RUN, "today_for_checks": TODAY, "parallel": PARALLEL, "wall_minutes": round((time.time() - t_start) / 60, 1),
+    "run": RUN, "seed": SEED, "today_for_checks": TODAY, "parallel": PARALLEL, "wall_minutes": round((time.time() - t_start) / 60, 1),
 }
 os.makedirs("results", exist_ok=True)
 for fn in ("onboard-desk-assistant", "onboard-desk-validator"):  # recent errors, for debugging a failed run

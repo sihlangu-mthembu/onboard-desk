@@ -91,8 +91,11 @@ type Result struct {
 
 // Rules a compliance officer can read and change.
 const (
-	MinOCRConfidence   = 80.0 // Textract word confidence, percent
-	MaxProofAgeDays    = 93   // "not older than three months"
+	// Mean OCR confidence of the words carrying a field, percent. The value has already been read twice (OCR and
+	// the model) and must agree, so this guards against barely legible pages. Set from evaluation run 2 (correct
+	// fields went as low as 56 on clean pages); scored on a fresh set of packs in run 3.
+	MinOCRConfidence   = 50.0
+	MaxProofAgeDays    = 93 // "not older than three months"
 	MinApplicantAgeYrs = 18
 )
 

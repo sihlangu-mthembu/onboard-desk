@@ -86,7 +86,7 @@ func TestApproveAndEachDefect(t *testing.T) {
 		"bank_details_match_form":       func(c *Case) { c.Documents.BankLetter.AccountNumber = "1234567891" },
 		"branch_code_known":             func(c *Case) { c.Documents.BankLetter.BranchCode = "999999"; c.Form.Bank.BranchCode = "999999" },
 		"documents_present":             func(c *Case) { c.Documents.BankLetter.Present = false },
-		"id_document_readable":          func(c *Case) { c.Documents.IDDocument.MinConfidence = 55 },
+		"id_document_readable":          func(c *Case) { c.Documents.IDDocument.MinConfidence = 40 },
 		"name_matches_id_document":      func(c *Case) { c.Documents.IDDocument.Surname = "DLAMINI-NKOSI" },
 		"proof_of_address_name_matches": func(c *Case) { c.Documents.ProofOfAddress.Name = "B KHUMALO" },
 		"id_number_matches_document":    func(c *Case) { c.Documents.IDDocument.IDNumber = "9202204720083" },

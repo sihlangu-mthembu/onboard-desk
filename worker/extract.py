@@ -66,17 +66,30 @@ def date_forms(iso):
 
 
 def grounded(field, value, words):
-    """Is the value printed on the page? Returns (found, lowest confidence of the words that carry it)."""
+    """Is the value printed on the page, on whole-word boundaries? Returns (found, mean confidence of its words).
+
+    The value (or, for a date, any usual written form of it) must equal a run of consecutive OCR words joined
+    together: "9378 657 975" matches the single OCR word "9378657975", but "THANDEK" does not match "THANDEKA".
+    """
     if not value:
         return False, 0.0
-    text = norm(" ".join(w for w, _ in words))
     targets = date_forms(value) if field in DATE_FIELDS else [norm(value)]
-    targets = [t for t in targets if t]
-    if not any(t in text for t in targets):
-        return False, 0.0
-    vt = set(norm(x) for x in re.split(r"\s+", value) if norm(x))
-    confs = [c for w, c in words if norm(w) and (norm(w) in vt or any(norm(w) in t for t in targets))]
-    return True, (min(confs) if confs else 0.0)
+    targets = {t for t in targets if t}
+    nw = [(norm(w), c) for w, c in words]
+    nw = [(w, c) for w, c in nw if w]
+    best = None
+    for i in range(len(nw)):
+        joined, confs = "", []
+        for j in range(i, min(i + 8, len(nw))):
+            joined += nw[j][0]
+            confs.append(nw[j][1])
+            if joined in targets:
+                m = sum(confs) / len(confs)
+                best = m if best is None else max(best, m)
+                break
+            if not any(t.startswith(joined) for t in targets):
+                break
+    return (best is not None), (round(best, 1) if best is not None else 0.0)
 
 
 def extract(bedrock, kind, img_bytes, ocr_text):

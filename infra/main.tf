@@ -339,7 +339,8 @@ resource "aws_iam_role_policy" "assistant" {
     Version = "2012-10-17"
     Statement = [
       { Effect = "Allow", Action = ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], Resource = "*" },
-      { Effect = "Allow", Action = ["bedrock:InvokeModel", "bedrock:Converse", "bedrock:ConverseStream", "bedrock:ApplyGuardrail"], Resource = "*" },
+      { Effect = "Allow", Action = ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream", "bedrock:Converse",
+      "bedrock:ConverseStream", "bedrock:ApplyGuardrail"], Resource = "*" },
       { Effect = "Allow", Action = ["dynamodb:GetItem"], Resource = aws_dynamodb_table.cases.arn },
       { Effect = "Allow", Action = ["bedrock-agentcore:CreateEvent", "bedrock-agentcore:ListEvents", "bedrock-agentcore:GetEvent",
       "bedrock-agentcore:RetrieveMemoryRecords", "bedrock-agentcore:ListSessions"], Resource = "*" },
