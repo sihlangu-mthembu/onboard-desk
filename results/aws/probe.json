@@ -1,0 +1,79 @@
+{
+ "textract": {
+  "eu-north-1": "service not offered in this region",
+  "eu-central-1": "BLOCKED by organisation (SCP)",
+  "eu-west-1": "BLOCKED by organisation (SCP)",
+  "eu-west-2": "BLOCKED by organisation (SCP)",
+  "us-east-1": "BLOCKED by organisation (SCP)"
+ },
+ "bedrock-agentcore-control": {
+  "eu-north-1": "OK",
+  "eu-central-1": "BLOCKED by organisation (SCP)",
+  "eu-west-1": "BLOCKED by organisation (SCP)",
+  "eu-west-2": "BLOCKED by organisation (SCP)",
+  "us-east-1": "BLOCKED by organisation (SCP)"
+ },
+ "ecr": {
+  "eu-north-1": "allowed by organisation; our role lacks permission",
+  "eu-central-1": "allowed by organisation; our role lacks permission",
+  "eu-west-1": "allowed by organisation; our role lacks permission",
+  "eu-west-2": "allowed by organisation; our role lacks permission",
+  "us-east-1": "allowed by organisation; our role lacks permission"
+ },
+ "ecs": {
+  "eu-north-1": "OK",
+  "eu-central-1": "BLOCKED by organisation (SCP)",
+  "eu-west-1": "BLOCKED by organisation (SCP)",
+  "eu-west-2": "BLOCKED by organisation (SCP)",
+  "us-east-1": "BLOCKED by organisation (SCP)"
+ },
+ "stepfunctions": {
+  "eu-north-1": "OK",
+  "eu-central-1": "BLOCKED by organisation (SCP)",
+  "eu-west-1": "BLOCKED by organisation (SCP)",
+  "eu-west-2": "BLOCKED by organisation (SCP)",
+  "us-east-1": "BLOCKED by organisation (SCP)"
+ },
+ "bedrock": {
+  "eu-north-1": "OK",
+  "eu-central-1": "BLOCKED by organisation (SCP)",
+  "eu-west-1": "BLOCKED by organisation (SCP)",
+  "eu-west-2": "BLOCKED by organisation (SCP)",
+  "us-east-1": "BLOCKED by organisation (SCP)"
+ },
+ "lambda": {
+  "eu-north-1": "allowed by organisation; our role lacks permission",
+  "eu-central-1": "allowed by organisation; our role lacks permission",
+  "eu-west-1": "allowed by organisation; our role lacks permission",
+  "eu-west-2": "allowed by organisation; our role lacks permission",
+  "us-east-1": "allowed by organisation; our role lacks permission"
+ },
+ "s3": {
+  "eu-north-1": "allowed by organisation; our role lacks permission",
+  "eu-central-1": "allowed by organisation; our role lacks permission",
+  "eu-west-1": "allowed by organisation; our role lacks permission",
+  "eu-west-2": "allowed by organisation; our role lacks permission",
+  "us-east-1": "allowed by organisation; our role lacks permission"
+ },
+ "cloudwatch": {
+  "eu-north-1": "OK",
+  "eu-central-1": "BLOCKED by organisation (SCP)",
+  "eu-west-1": "BLOCKED by organisation (SCP)",
+  "eu-west-2": "BLOCKED by organisation (SCP)",
+  "us-east-1": "OK"
+ },
+ "dynamodb": {
+  "eu-north-1": "allowed by organisation; our role lacks permission",
+  "eu-central-1": "allowed by organisation; our role lacks permission",
+  "eu-west-1": "allowed by organisation; our role lacks permission",
+  "eu-west-2": "allowed by organisation; our role lacks permission",
+  "us-east-1": "allowed by organisation; our role lacks permission"
+ },
+ "comprehend": {
+  "eu-north-1": "service not offered in this region",
+  "eu-central-1": "allowed by organisation; our role lacks permission",
+  "eu-west-1": "allowed by organisation; our role lacks permission",
+  "eu-west-2": "allowed by organisation; our role lacks permission",
+  "us-east-1": "allowed by organisation; our role lacks permission"
+ }
+}
