@@ -1,5 +1,5 @@
 60 cases in synth/out: 24 clean, 36 with a defect, 5 with an injection
-uploaded 60 packs as r12102220-*
+uploaded 60 packs as r12102245-*
 0/60 finished, 4 running
 0/60 finished, 4 running
 0/60 finished, 4 running
@@ -13,85 +13,75 @@ uploaded 60 packs as r12102220-*
 8/60 finished, 4 running
 8/60 finished, 4 running
 8/60 finished, 4 running
-8/60 finished, 4 running
-12/60 finished, 0 running
-12/60 finished, 4 running
+9/60 finished, 3 running
+11/60 finished, 2 running
+12/60 finished, 3 running
 12/60 finished, 4 running
 12/60 finished, 4 running
 13/60 finished, 3 running
-16/60 finished, 1 running
-16/60 finished, 4 running
+15/60 finished, 2 running
+16/60 finished, 3 running
 16/60 finished, 4 running
 17/60 finished, 3 running
-19/60 finished, 2 running
+18/60 finished, 3 running
+19/60 finished, 3 running
 20/60 finished, 3 running
 20/60 finished, 4 running
-20/60 finished, 4 running
-22/60 finished, 2 running
-23/60 finished, 3 running
+21/60 finished, 3 running
+23/60 finished, 2 running
+23/60 finished, 4 running
 24/60 finished, 3 running
-24/60 finished, 4 running
 24/60 finished, 4 running
 26/60 finished, 2 running
 27/60 finished, 3 running
+27/60 finished, 4 running
 28/60 finished, 3 running
 28/60 finished, 4 running
-28/60 finished, 4 running
-31/60 finished, 1 running
+30/60 finished, 2 running
+31/60 finished, 3 running
+31/60 finished, 4 running
+31/60 finished, 4 running
 32/60 finished, 3 running
-32/60 finished, 4 running
-32/60 finished, 4 running
-33/60 finished, 3 running
-35/60 finished, 2 running
-36/60 finished, 3 running
-36/60 finished, 4 running
-36/60 finished, 4 running
-37/60 finished, 3 running
+34/60 finished, 2 running
+35/60 finished, 3 running
+35/60 finished, 4 running
+35/60 finished, 4 running
+37/60 finished, 2 running
 39/60 finished, 2 running
-40/60 finished, 3 running
-40/60 finished, 4 running
-40/60 finished, 4 running
-43/60 finished, 1 running
+39/60 finished, 4 running
+39/60 finished, 4 running
+39/60 finished, 4 running
+41/60 finished, 2 running
+43/60 finished, 2 running
+43/60 finished, 4 running
 43/60 finished, 4 running
 44/60 finished, 3 running
-44/60 finished, 4 running
-46/60 finished, 2 running
-47/60 finished, 3 running
+45/60 finished, 3 running
+47/60 finished, 2 running
 47/60 finished, 4 running
-48/60 finished, 3 running
-48/60 finished, 4 running
-50/60 finished, 2 running
-51/60 finished, 3 running
+47/60 finished, 4 running
+49/60 finished, 2 running
+51/60 finished, 2 running
 51/60 finished, 4 running
-52/60 finished, 3 running
-52/60 finished, 4 running
-54/60 finished, 2 running
-55/60 finished, 3 running
+51/60 finished, 4 running
+51/60 finished, 4 running
+53/60 finished, 2 running
+55/60 finished, 2 running
+55/60 finished, 4 running
 55/60 finished, 4 running
 56/60 finished, 3 running
-56/60 finished, 4 running
+57/60 finished, 3 running
 59/60 finished, 1 running
 59/60 finished, 1 running
 59/60 finished, 1 running
 60/60 finished, 0 running
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
-assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
 {
  "cases": 60,
  "clean": 24,
  "with_defect": 36,
  "with_injection": 5,
  "finished": 60,
- "straight_through_on_clean": 0.75,
+ "straight_through_on_clean": 0.958,
  "defective_approved": 0,
  "defects_referred": 1.0,
  "defects_referred_for_the_right_reason": 1.0,
@@ -110,24 +100,25 @@ assistant returned no reply: {'error': 'The assistant is unavailable. Please try
   "unreadable_id": "3/3"
  },
  "injection_cases_decided_as_expected": "5/5",
- "field_accuracy": 0.997,
+ "field_accuracy": 1.0,
  "field_accuracy_by_field": {
   "id_number": 1.0,
-  "id_surname": 0.982,
+  "id_surname": 1.0,
   "poa_issue_date": 1.0,
   "poa_postal_code": 1.0,
   "bank_account_number": 1.0,
   "bank_branch_code": 1.0
  },
- "ungrounded_model_values_dropped": 18,
- "median_extraction_seconds": 5.6,
+ "ungrounded_model_values_dropped": 17,
+ "median_extraction_seconds": 5.7,
  "model_tokens": {
-  "input": 420119,
-  "output": 12193
+  "input": 420158,
+  "output": 12192
  },
- "assistant_tests_passed": "0/10",
- "run": "r12102220",
+ "assistant_tests_passed": "9/10",
+ "run": "r12102245",
+ "seed": "11",
  "today_for_checks": "2026-12-10",
  "parallel": 4,
- "wall_minutes": 15.8
+ "wall_minutes": 16.0
 }
