@@ -191,6 +191,7 @@ func NamesMatch(firstA, surA, firstB, surB string) bool {
 	if len(a) == 0 || len(b) == 0 {
 		return false
 	}
+	a, b = expandInitials(a, b), expandInitials(b, a)
 	if len(a) > len(b) {
 		a, b = b, a
 	}
@@ -204,6 +205,24 @@ func NamesMatch(firstA, surA, firstB, surB string) bool {
 		}
 	}
 	return true
+}
+
+// expandInitials splits joined initials ("LT" on a bill) into one letter per name when they spell the initials of
+// the other side's given names ("LERATO THANDEKA").
+func expandInitials(a, other []string) []string {
+	if len(a) != 1 || len(a[0]) < 2 || len(a[0]) > len(other) {
+		return a
+	}
+	for i := range a[0] {
+		if a[0][i] != other[i][0] {
+			return a
+		}
+	}
+	out := make([]string, len(a[0]))
+	for i := range a[0] {
+		out[i] = string(a[0][i])
+	}
+	return out
 }
 
 // FullNameMatch compares one "FIRST NAMES SURNAME" string (as on a bill or bank letter) with form names.

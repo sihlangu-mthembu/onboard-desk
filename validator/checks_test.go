@@ -45,6 +45,8 @@ func TestNames(t *testing.T) {
 		{"Mpho", "Dlamini", "Thando Mpho", "Dlamini", false},
 		{"Thando", "Dlamini", "Thando", "Zulu", false},
 		{"Anne-Marie", "van der Merwe", "ANNE MARIE", "VAN DER MERWE", true},
+		{"LT", "Govender", "Lerato Thandeka", "Govender", true},
+		{"LM", "Govender", "Lerato Thandeka", "Govender", false},
 	}
 	for _, c := range cases {
 		if got := NamesMatch(c.fa, c.sa, c.fb, c.sb); got != c.want {

@@ -12,6 +12,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 )
 
 func handle(body []byte) ([]byte, error) {
@@ -19,7 +20,33 @@ func handle(body []byte) ([]byte, error) {
 	if err := json.Unmarshal(body, &c); err != nil {
 		return nil, fmt.Errorf("bad case JSON: %w", err)
 	}
-	return json.Marshal(Validate(c))
+	r := Validate(c)
+	if os.Getenv("AWS_LAMBDA_RUNTIME_API") != "" {
+		emitMetrics(r)
+	}
+	return json.Marshal(r)
+}
+
+// emitMetrics prints a CloudWatch embedded-metric-format line: Lambda's log stream turns it into metrics.
+func emitMetrics(r Result) {
+	approved, referred := 0, 0
+	if r.Decision == "approve" {
+		approved = 1
+	} else {
+		referred = 1
+	}
+	line, _ := json.Marshal(map[string]any{
+		"_aws": map[string]any{
+			"Timestamp": time.Now().UnixMilli(),
+			"CloudWatchMetrics": []map[string]any{{
+				"Namespace":  "OnboardDesk",
+				"Dimensions": [][]string{{}},
+				"Metrics":    []map[string]string{{"Name": "Approved", "Unit": "Count"}, {"Name": "Referred", "Unit": "Count"}},
+			}},
+		},
+		"Approved": approved, "Referred": referred, "case_id": r.CaseID, "reasons": r.Reasons,
+	})
+	fmt.Println(string(line))
 }
 
 func main() {

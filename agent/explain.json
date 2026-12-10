@@ -1,0 +1,20 @@
+{
+ "documents_present": "A document is missing from your pack.",
+ "id_checksum": "The ID number on your application is not a valid South African ID number.",
+ "id_date_of_birth": "The ID number on your application could not be read as a date of birth.",
+ "dob_matches_id": "The date of birth on your application does not match your ID number.",
+ "gender_matches_id": "The gender on your application does not match your ID number.",
+ "adult": "Applicants must be 18 or older.",
+ "id_number_matches_document": "The ID number on your application does not match your ID document.",
+ "name_matches_id_document": "Your name on the application does not match your ID document.",
+ "id_document_readable": "Your ID document could not be read clearly. Please upload a sharper photo or scan.",
+ "proof_of_address_recent": "Your proof of address must be dated within the last three months.",
+ "proof_of_address_name_matches": "The name on your proof of address does not match your application.",
+ "address_matches_form": "The address on your proof of address does not match your application.",
+ "proof_of_address_readable": "Your proof of address could not be read clearly.",
+ "account_holder_matches": "The account holder on your bank letter does not match your name.",
+ "bank_details_match_form": "The bank account on your bank letter does not match your application.",
+ "branch_code_known": "The bank branch code could not be confirmed.",
+ "account_number_format": "The account number format does not match the bank.",
+ "bank_letter_readable": "Your bank confirmation letter could not be read clearly."
+}

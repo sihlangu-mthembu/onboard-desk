@@ -39,12 +39,12 @@ a bad one (regulatory risk). So **AI reads the documents, code makes the decisio
 
 | Step | AWS service | Why |
 |---|---|---|
-| Read the documents | Amazon Textract | OCR built for scans and photos; returns a confidence per word |
-| Turn text into fields | Amazon Bedrock (Nova) | Handles any layout of bill or bank letter; document text is treated as data, never as instructions |
+| Read the documents | Tesseract OCR in the container | A confidence per word. Amazon Textract is the production choice, but it is not offered in eu-north-1, the only region this account's organisation allows |
+| Turn text into fields | Amazon Bedrock (Nova, reads the image and the OCR text) | Handles any layout of bill or bank letter; document text is treated as data, never as instructions; every value must be found in the OCR text or it is dropped |
 | Check the fields | AWS Lambda in Go | Deterministic rules: SA ID checksum, date of birth and gender from the ID number, name and address match, proof of address under 3 months, bank details format |
 | Run the steps, wait for a person | AWS Step Functions | Each case is an auditable execution; exceptions pause for a reviewer |
 | Heavy document work | Amazon ECS on Fargate | Containers that run only while a case is processed |
-| Answer the client's questions | Strands agent on Amazon Bedrock AgentCore, with Guardrails | "What is still missing?" answered from the case record; ID and account numbers masked |
+| Answer the client's questions | Strands agent on Lambda, AgentCore Memory, Bedrock Guardrails | "What is still missing?" answered from the case record; ID and account numbers masked. AgentCore Runtime is not offered in eu-north-1 |
 | Watch it | Amazon CloudWatch | Straight-through rate, referral reasons, errors, cost per case |
 | Build it | Terraform, GitHub Actions (OIDC) | Repeatable for the next client; no stored keys |
 

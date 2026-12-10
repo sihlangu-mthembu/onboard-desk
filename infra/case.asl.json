@@ -1,0 +1,165 @@
+{
+  "Comment": "One onboarding case: extract (ECS) -> validate (Go Lambda) -> approve, or wait for a person (SQS task token).",
+  "StartAt": "RecordReceived",
+  "States": {
+    "RecordReceived": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:putItem",
+      "Parameters": {
+        "TableName": "${table}",
+        "Item": {
+          "case_id": {"S.$": "$.case_id"},
+          "status": {"S": "RECEIVED"},
+          "received_at": {"S.$": "$$.State.EnteredTime"},
+          "execution": {"S.$": "$$.Execution.Id"}
+        }
+      },
+      "ResultPath": null,
+      "Next": "Extract"
+    },
+    "Extract": {
+      "Type": "Task",
+      "Comment": "Tesseract OCR + Nova field extraction + grounding check, in a Fargate task",
+      "Resource": "arn:aws:states:::ecs:runTask.sync",
+      "Parameters": {
+        "LaunchType": "FARGATE",
+        "Cluster": "${cluster}",
+        "TaskDefinition": "${task_def}",
+        "NetworkConfiguration": {
+          "AwsvpcConfiguration": {"Subnets": ${subnets}, "SecurityGroups": ["${sg}"], "AssignPublicIp": "ENABLED"}
+        },
+        "Overrides": {
+          "ContainerOverrides": [{
+            "Name": "worker",
+            "Environment": [
+              {"Name": "CASE_ID", "Value.$": "$.case_id"},
+              {"Name": "TODAY", "Value.$": "$.today"}
+            ]
+          }]
+        }
+      },
+      "ResultPath": null,
+      "Retry": [
+        {"ErrorEquals": ["ECS.AmazonECSException", "ECS.LimitExceededException"], "IntervalSeconds": 20, "MaxAttempts": 4, "BackoffRate": 2},
+        {"ErrorEquals": ["States.TaskFailed"], "IntervalSeconds": 15, "MaxAttempts": 1}
+      ],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkError"}],
+      "Next": "LoadExtraction"
+    },
+    "LoadExtraction": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::aws-sdk:s3:getObject",
+      "Parameters": {"Bucket": "${bucket}", "Key.$": "States.Format('cases/{}/extraction.json', $.case_id)"},
+      "ResultSelector": {"extraction.$": "States.StringToJson($.Body)"},
+      "ResultPath": "$.loaded",
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkError"}],
+      "Next": "Validate"
+    },
+    "Validate": {
+      "Type": "Task",
+      "Comment": "Deterministic checks in Go; the model never decides",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {"FunctionName": "${validator}", "Payload.$": "$.loaded.extraction.case"},
+      "ResultSelector": {"result.$": "$.Payload"},
+      "ResultPath": "$.validation",
+      "Retry": [{"ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException"], "MaxAttempts": 3}],
+      "Catch": [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "MarkError"}],
+      "Next": "SaveResult"
+    },
+    "SaveResult": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${table}",
+        "Key": {"case_id": {"S.$": "$.case_id"}},
+        "UpdateExpression": "SET decision = :d, reasons = :r, checks = :c, extraction_seconds = :e",
+        "ExpressionAttributeValues": {
+          ":d": {"S.$": "$.validation.result.decision"},
+          ":r": {"S.$": "States.JsonToString($.validation.result.reasons)"},
+          ":c": {"S.$": "States.JsonToString($.validation.result.checks)"},
+          ":e": {"N.$": "States.Format('{}', $.loaded.extraction.seconds)"}
+        }
+      },
+      "ResultPath": null,
+      "Next": "Route"
+    },
+    "Route": {
+      "Type": "Choice",
+      "Choices": [{"Variable": "$.validation.result.decision", "StringEquals": "approve", "Next": "Approved"}],
+      "Default": "MarkReferred"
+    },
+    "Approved": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${table}",
+        "Key": {"case_id": {"S.$": "$.case_id"}},
+        "UpdateExpression": "SET #s = :s",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {":s": {"S": "APPROVED"}}
+      },
+      "ResultPath": null,
+      "End": true
+    },
+    "MarkReferred": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${table}",
+        "Key": {"case_id": {"S.$": "$.case_id"}},
+        "UpdateExpression": "SET #s = :s",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {":s": {"S": "WAITING_FOR_REVIEW"}}
+      },
+      "ResultPath": null,
+      "Next": "HumanReview"
+    },
+    "HumanReview": {
+      "Type": "Task",
+      "Comment": "A person sees the failed checks and decides; the token resumes this execution",
+      "Resource": "arn:aws:states:::sqs:sendMessage.waitForTaskToken",
+      "Parameters": {
+        "QueueUrl": "${review_url}",
+        "MessageBody": {
+          "case_id.$": "$.case_id",
+          "reasons.$": "$.validation.result.reasons",
+          "task_token.$": "$$.Task.Token"
+        }
+      },
+      "TimeoutSeconds": 1209600,
+      "ResultPath": "$.review",
+      "Next": "RecordReview"
+    },
+    "RecordReview": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${table}",
+        "Key": {"case_id": {"S.$": "$.case_id"}},
+        "UpdateExpression": "SET #s = :s, reviewer = :w, review_note = :n",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {
+          ":s": {"S.$": "$.review.status"},
+          ":w": {"S.$": "$.review.reviewer"},
+          ":n": {"S.$": "$.review.note"}
+        }
+      },
+      "ResultPath": null,
+      "End": true
+    },
+    "MarkError": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::dynamodb:updateItem",
+      "Parameters": {
+        "TableName": "${table}",
+        "Key": {"case_id": {"S.$": "$.case_id"}},
+        "UpdateExpression": "SET #s = :s, error_info = :e",
+        "ExpressionAttributeNames": {"#s": "status"},
+        "ExpressionAttributeValues": {":s": {"S": "ERROR"}, ":e": {"S.$": "States.JsonToString($.error)"}}
+      },
+      "ResultPath": null,
+      "Next": "Failed"
+    },
+    "Failed": {"Type": "Fail", "Error": "CaseProcessingFailed", "Cause": "See the case record's error_info"}
+  }
+}

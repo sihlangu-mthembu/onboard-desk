@@ -1,0 +1,137 @@
+name: deploy
+# Test, then deploy with Terraform through GitHub OIDC (no stored AWS keys), then run the end-to-end evaluation.
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", "validator/**", "worker/**", "agent/**", "eval/**", "synth/**", "tests/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: write
+concurrency: { group: deploy, cancel-in-progress: false }
+env:
+  AWS_REGION: eu-north-1
+  ROLE_ARN: arn:aws:iam::024196520992:role/onboard-desk-github
+  TF_STATE_BUCKET: onboard-desk-tfstate-024196520992
+  PYTHONUNBUFFERED: "1"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - name: Go validator
+        working-directory: validator
+        run: test -z "$(gofmt -l .)" && go vet ./... && go test -v ./...
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr fonts-dejavu-core >/dev/null
+      - run: pip install -q pillow==12.0.0 pytesseract==0.3.13 "boto3>=1.40.30"
+      - name: Rules agree with the synthetic packs (perfect reader)
+        run: python tests/test_rules_on_synthetic.py
+      - name: Grounding check on real OCR output
+        run: python tests/test_grounding.py
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: "1.11.4" }
+      - run: terraform fmt -check -recursive -diff infra || echo "::warning::terraform fmt would change infra/ (style only)"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      bucket: ${{ steps.out.outputs.bucket }}
+      sfn: ${{ steps.out.outputs.sfn }}
+      queue: ${{ steps.out.outputs.queue }}
+      table: ${{ steps.out.outputs.table }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build the Go validator (Lambda provided.al2023) and the assistant package
+        run: |
+          mkdir -p build/assistant results
+          (cd validator && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ../build/bootstrap .)
+          (cd build && zip -q validator.zip bootstrap)
+          pip install -q -r agent/requirements.txt -t build/assistant --platform manylinux2014_x86_64 --only-binary=:all: --python-version 3.12
+          cp agent/handler.py agent/explain.json build/assistant/
+          (cd build/assistant && zip -qr9 ../assistant.zip . -x '*/__pycache__/*')
+          ls -la build/*.zip
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ env.ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: "1.11.4", terraform_wrapper: false }
+      - name: Terraform init, image repository first
+        working-directory: infra
+        run: |
+          terraform init -input=false -backend-config="bucket=$TF_STATE_BUCKET" -backend-config="key=onboard-desk/terraform.tfstate" \
+            -backend-config="region=$AWS_REGION" -backend-config="use_lockfile=true"
+          terraform apply -input=false -auto-approve -no-color -target=aws_ecr_repository.worker -var="worker_image_tag=${GITHUB_SHA}"
+      - name: Build and push the extraction worker image
+        run: |
+          REPO=$(cd infra && terraform output -raw worker_repository)
+          aws ecr get-login-password | docker login --username AWS --password-stdin "${REPO%%/*}"
+          if ! aws ecr describe-images --repository-name onboard-desk-worker --image-ids imageTag=$GITHUB_SHA >/dev/null 2>&1; then
+            docker build -t "$REPO:$GITHUB_SHA" worker && docker push "$REPO:$GITHUB_SHA"
+          fi
+      - name: AgentCore Memory for the assistant
+        id: memory
+        run: |
+          pip install -q "boto3>=1.40.30"
+          echo "id=$(python agent/memory.py | tail -1)" >> "$GITHUB_OUTPUT"
+      - name: Terraform apply
+        working-directory: infra
+        run: |
+          set -o pipefail
+          terraform validate
+          terraform apply -input=false -auto-approve -no-color -var="worker_image_tag=${GITHUB_SHA}" \
+            -var="memory_id=${{ steps.memory.outputs.id }}" 2>&1 | tail -60 | tee ../results/terraform.log
+      - id: out
+        working-directory: infra
+        run: |
+          terraform output -json > ../results/terraform_outputs.json
+          for k in bucket:bucket sfn:state_machine_arn queue:review_queue_url table:cases_table; do
+            echo "${k%%:*}=$(terraform output -raw ${k#*:})" >> "$GITHUB_OUTPUT"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: deploy, path: results/ }
+
+  eval:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get install -y -q fonts-dejavu-core >/dev/null; pip install -q pillow==12.0.0 "boto3>=1.40.30"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ env.ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
+      - name: End-to-end evaluation on 60 synthetic packs
+        run: |
+          mkdir -p results
+          set -o pipefail
+          python eval/run_eval.py "${{ needs.deploy.outputs.bucket }}" "${{ needs.deploy.outputs.sfn }}" \
+            "${{ needs.deploy.outputs.queue }}" "${{ needs.deploy.outputs.table }}" 60 2>&1 | tail -150 | tee results/eval.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval, path: results/ }
+
+  save:
+    needs: [deploy, eval]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: artifacts }
+      - name: Commit results
+        run: |
+          mkdir -p results
+          for a in artifacts/*; do cp -r "$a"/. results/ 2>/dev/null || true; done
+          echo '{"deploy": "${{ needs.deploy.result }}", "eval": "${{ needs.eval.result }}", "run": "${{ github.run_id }}"}' > results/status.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ && git commit -q -m "Deploy and evaluation results [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
