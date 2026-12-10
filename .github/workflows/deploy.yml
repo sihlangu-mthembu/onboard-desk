@@ -81,11 +81,11 @@ jobs:
           terraform init -input=false -backend-config="bucket=$TF_STATE_BUCKET" -backend-config="key=onboard-desk/terraform.tfstate" \
             -backend-config="region=$AWS_REGION" -backend-config="use_lockfile=true"
           # A run cancelled mid-apply can leave its lock file behind. Runs never overlap (concurrency group above),
-          # so a lock older than 30 minutes is stale.
+          # so a lock older than 10 minutes is stale.
           LOCK="onboard-desk/terraform.tfstate.tflock"
           if T=$(aws s3api head-object --bucket "$TF_STATE_BUCKET" --key "$LOCK" --query LastModified --output text 2>/dev/null); then
             AGE=$(( $(date +%s) - $(date -d "$T" +%s) )); echo "lock file is ${AGE}s old"
-            if [ "$AGE" -gt 1800 ]; then aws s3 rm "s3://$TF_STATE_BUCKET/$LOCK"; echo "removed stale lock"; fi
+            if [ "$AGE" -gt 600 ]; then aws s3 rm "s3://$TF_STATE_BUCKET/$LOCK"; echo "removed stale lock"; fi
           fi
           terraform apply -input=false -auto-approve -no-color -target=aws_ecr_repository.worker -var="worker_image_tag=${GITHUB_SHA}"
       - name: Build and push the extraction worker image
