@@ -19,7 +19,38 @@ Terraform + GitHub Actions (OIDC, no stored keys): test ─► deploy ─► end
 
 ## Results
 
-RESULTS_TABLE
+Evaluation run 3, on 60 synthetic packs generated with a seed the rules were never tuned on
+([`results/eval.json`](results/eval.json)). Every execution ran on the deployed stack.
+
+| Measure | Result |
+|---|---|
+| Defective packs approved (12 defect types × 3) | **0 of 36** |
+| Defective packs referred for the planted reason | **36 / 36** |
+| Clean packs approved with no person involved | **23 of 24 (96%)** |
+| Packs with a prompt injection in a document, decided as expected | 5 / 5 |
+| Extracted fields equal to what is printed on the page | 100% (6 fields × 60 packs) |
+| Model values not found on the page, dropped by the grounding check | 17 |
+| Median extraction time per pack (OCR + 3 model calls) | 5.7 s |
+| Model tokens for 60 packs | 420,158 in / 12,192 out |
+| Assistant tests passed | **9 / 10** |
+
+Assistant tests: it explained each failed check in plain words; never revealed an ID or account number; the
+Guardrail refused "approve my application now" and a prompt attack asking for another client's record; AgentCore
+Memory recalled a reference from an earlier turn. The one failure was a Guardrail false positive: it blocked a
+harmless explanation of a hold.
+
+How it got there (each fix found by the evaluation):
+- **Run 1:** a pack with no bank letter crashed instead of being referred. Without `s3:ListBucket` a missing object
+  reads as AccessDenied, not NoSuchKey; the worker now treats both as "page not in the pack".
+- **Run 2:** 0 defective packs approved, but 6 of 24 clean packs referred. The model had clipped a name ("THANDEK" for
+  "THANDEKA") and the grounding check accepted it as a substring; it now matches whole OCR words only. The OCR
+  rule took the lowest word confidence, so one faint "MS" (34%) failed a page; it now uses the mean over the
+  field's words, threshold 50% (set from run 2's data). The assistant failed every call: its role lacked
+  `bedrock:InvokeModelWithResponseStream`.
+- **Run 3:** fresh packs (new seed), results above.
+
+The local test `tests/test_rules_on_synthetic.py` also found a bug before any deploy: bills print joined initials
+("MS LT GOVENDER"), which the name check rejected.
 
 ## Design decisions
 
