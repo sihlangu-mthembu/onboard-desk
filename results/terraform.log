@@ -1,60 +1,60 @@
-aws_iam_role.assistant: Creation complete after 0s [id=onboard-desk-assistant]
-aws_iam_role.worker_task: Creating...
-aws_cloudwatch_log_group.assistant: Creation complete after 1s [id=/aws/lambda/onboard-desk-assistant]
-aws_iam_role.validator: Creating...
-aws_cloudwatch_log_group.sfn: Creation complete after 1s [id=/aws/states/onboard-desk-case]
-aws_s3_bucket.cases: Creating...
-aws_iam_role.worker_task: Creation complete after 1s [id=onboard-desk-worker-task]
-aws_cloudwatch_log_group.validator: Creation complete after 1s [id=/aws/lambda/onboard-desk-validator]
-aws_cloudwatch_log_group.worker: Creation complete after 1s [id=/ecs/onboard-desk-worker]
-aws_iam_role_policy.worker_exec: Creating...
-aws_iam_role.validator: Creation complete after 0s [id=onboard-desk-validator]
-aws_iam_role_policy.validator: Creating...
-aws_lambda_function.validator: Creating...
-aws_iam_role_policy.worker_exec: Creation complete after 0s [id=onboard-desk-worker-exec:pull-and-log]
-aws_iam_role_policy.validator: Creation complete after 0s [id=onboard-desk-validator:logs]
-aws_sns_topic.alerts: Creation complete after 1s [id=arn:aws:sns:eu-north-1:024196520992:onboard-desk-alerts]
-aws_sns_topic_subscription.email: Creating...
-aws_cloudwatch_metric_alarm.ungrounded: Creating...
-aws_bedrock_guardrail.assistant: Creation complete after 1s [name=onboard-desk-assistant]
-aws_bedrock_guardrail_version.assistant: Creating...
-aws_sns_topic_subscription.email: Creation complete after 0s [id=arn:aws:sns:eu-north-1:024196520992:onboard-desk-alerts:6d574876-c355-4e74-b729-33f9669b7831]
-aws_cloudwatch_metric_alarm.ungrounded: Creation complete after 1s [id=onboard-desk-ungrounded-fields]
-aws_bedrock_guardrail_version.assistant: Creation complete after 2s
-aws_security_group.worker: Creation complete after 3s [id=sg-010e49a3c3ffd1364]
-aws_s3_bucket.cases: Creation complete after 3s [id=onboard-desk-024196520992]
-aws_s3_bucket_public_access_block.cases: Creating...
-aws_iam_role_policy.worker_task: Creating...
-aws_ecs_task_definition.worker: Creating...
+      + tracing_configuration (known after apply)
+    }
+
+  # aws_sqs_queue.review will be created
+  + resource "aws_sqs_queue" "review" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 1209600
+      + name                              = "onboard-desk-review"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = (known after apply)
+      + region                            = "eu-north-1"
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags_all                          = {
+          + "project" = "onboard-desk"
+        }
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 300
+    }
+
+Plan: 7 to add, 2 to change, 2 to destroy.
+
+Changes to Outputs:
+  + review_queue_url  = (known after apply)
+  + state_machine_arn = (known after apply)
+aws_s3_object.assistant_package: Destroying... [id=onboard-desk-024196520992/lambda/assistant-3a901757b04e9ee22ce8f4a9c08f83fde0ac1c8f9b51f9417b9343c72cff2c44.zip]
+aws_ecs_task_definition.worker: Destroying... [id=onboard-desk-worker]
+aws_sqs_queue.review: Creating...
+aws_lambda_function.validator: Modifying... [id=onboard-desk-validator]
+aws_s3_object.assistant_package: Destruction complete after 0s
 aws_s3_object.assistant_package: Creating...
-aws_s3_bucket_lifecycle_configuration.cases: Creating...
-aws_iam_role_policy.worker_task: Creation complete after 0s [id=onboard-desk-worker-task:read-case-call-model]
-aws_ecs_task_definition.worker: Creation complete after 0s [id=onboard-desk-worker]
-aws_s3_bucket_public_access_block.cases: Creation complete after 0s [id=onboard-desk-024196520992]
-aws_s3_object.assistant_package: Creation complete after 2s [id=onboard-desk-024196520992/lambda/assistant-3a901757b04e9ee22ce8f4a9c08f83fde0ac1c8f9b51f9417b9343c72cff2c44.zip]
-aws_dynamodb_table.cases: Still creating... [10s elapsed]
-aws_ecs_cluster.main: Still creating... [10s elapsed]
-aws_lambda_function.validator: Still creating... [10s elapsed]
-aws_ecs_cluster.main: Creation complete after 11s [id=arn:aws:ecs:eu-north-1:024196520992:cluster/onboard-desk]
-aws_dynamodb_table.cases: Creation complete after 12s [id=onboard-desk-cases]
-aws_iam_role_policy.assistant: Creating...
-aws_lambda_function.assistant: Creating...
-aws_iam_role_policy.assistant: Creation complete after 0s [id=onboard-desk-assistant:read-case-talk]
-aws_s3_bucket_lifecycle_configuration.cases: Still creating... [10s elapsed]
-aws_lambda_function.assistant: Creation complete after 7s [id=onboard-desk-assistant]
-aws_lambda_function_url.assistant: Creating...
-aws_lambda_function_url.assistant: Creation complete after 1s [id=onboard-desk-assistant]
-aws_lambda_function.validator: Still creating... [20s elapsed]
-aws_lambda_function.validator: Creation complete after 20s [id=onboard-desk-validator]
-aws_s3_bucket_lifecycle_configuration.cases: Still creating... [20s elapsed]
-aws_s3_bucket_lifecycle_configuration.cases: Still creating... [30s elapsed]
-aws_s3_bucket_lifecycle_configuration.cases: Still creating... [40s elapsed]
-aws_s3_bucket_lifecycle_configuration.cases: Still creating... [50s elapsed]
-aws_s3_bucket_lifecycle_configuration.cases: Creation complete after 57s [id=onboard-desk-024196520992]
+aws_ecs_task_definition.worker: Destruction complete after 0s
+aws_ecs_task_definition.worker: Creating...
+aws_ecs_task_definition.worker: Creation complete after 1s [id=onboard-desk-worker]
+aws_s3_object.assistant_package: Creation complete after 3s [id=onboard-desk-024196520992/lambda/assistant-a70fb93f406bc9ed1001561a9b1a977ad49f824f1d712c13c1b9637c38d33ebd.zip]
+aws_lambda_function.assistant: Modifying... [id=onboard-desk-assistant]
+aws_lambda_function.validator: Modifications complete after 8s [id=onboard-desk-validator]
+aws_sqs_queue.review: Still creating... [10s elapsed]
+aws_lambda_function.assistant: Modifications complete after 8s [id=onboard-desk-assistant]
+aws_sqs_queue.review: Still creating... [20s elapsed]
+aws_sqs_queue.review: Creation complete after 27s [id=https://sqs.eu-north-1.amazonaws.com/024196520992/onboard-desk-review]
+aws_iam_role_policy.sfn: Creating...
+aws_iam_role_policy.sfn: Creation complete after 1s [id=onboard-desk-sfn:run-case]
 
-Error: creating SQS Queue (onboard-desk-review): operation error SQS: CreateQueue, https response error StatusCode: 403, RequestID: edd3e459-7280-510a-bdf5-87cc6eecde99, api error AccessDenied: User: arn:aws:sts::024196520992:assumed-role/onboard-desk-github/GitHubActions is not authorized to perform: sqs:createqueue on resource: arn:aws:sqs:eu-north-1:024196520992:onboard-desk-review because no identity-based policy allows the sqs:createqueue action
+Error: validating Step Functions State Machine definition: operation error SFN: ValidateStateMachineDefinition, https response error StatusCode: 400, RequestID: ae219a97-5eb7-4a77-8bf0-da5e37e50b01, api error AccessDeniedException: User: arn:aws:sts::024196520992:assumed-role/onboard-desk-github/GitHubActions is not authorized to perform: states:ValidateStateMachineDefinition on resource: arn:aws:states:eu-north-1:024196520992:stateMachine:* because no identity-based policy allows the states:ValidateStateMachineDefinition action. Go to https://eu-north-1.console.aws.amazon.com/iam/home?region=eu-north-1#/authorization-details/bfkctfw0tn80v6i1c578hvwzd for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: bfkctfw0tn80v6i1c578hvwzd
 
-  with aws_sqs_queue.review,
-  on main.tf line 63, in resource "aws_sqs_queue" "review":
-  63: resource "aws_sqs_queue" "review" {
+  with aws_sfn_state_machine.case,
+  on main.tf line 252, in resource "aws_sfn_state_machine" "case":
+ 252: resource "aws_sfn_state_machine" "case" {
 
