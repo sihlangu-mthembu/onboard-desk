@@ -1,5 +1,5 @@
 60 cases in synth/out: 24 clean, 36 with a defect, 5 with an injection
-uploaded 60 packs as r12102157-*
+uploaded 60 packs as r12102220-*
 0/60 finished, 4 running
 0/60 finished, 4 running
 0/60 finished, 4 running
@@ -8,86 +8,93 @@ uploaded 60 packs as r12102157-*
 4/60 finished, 4 running
 4/60 finished, 4 running
 4/60 finished, 4 running
-5/60 finished, 3 running
-8/60 finished, 1 running
+4/60 finished, 4 running
+8/60 finished, 0 running
 8/60 finished, 4 running
 8/60 finished, 4 running
 8/60 finished, 4 running
-10/60 finished, 2 running
-11/60 finished, 3 running
-11/60 finished, 4 running
-11/60 finished, 4 running
-11/60 finished, 4 running
-14/60 finished, 1 running
-15/60 finished, 3 running
-15/60 finished, 4 running
-15/60 finished, 4 running
-15/60 finished, 4 running
-18/60 finished, 1 running
-19/60 finished, 3 running
-19/60 finished, 4 running
-19/60 finished, 4 running
-19/60 finished, 4 running
-22/60 finished, 1 running
+8/60 finished, 4 running
+12/60 finished, 0 running
+12/60 finished, 4 running
+12/60 finished, 4 running
+12/60 finished, 4 running
+13/60 finished, 3 running
+16/60 finished, 1 running
+16/60 finished, 4 running
+16/60 finished, 4 running
+17/60 finished, 3 running
+19/60 finished, 2 running
+20/60 finished, 3 running
+20/60 finished, 4 running
+20/60 finished, 4 running
+22/60 finished, 2 running
 23/60 finished, 3 running
-23/60 finished, 4 running
-23/60 finished, 4 running
 24/60 finished, 3 running
-27/60 finished, 1 running
-27/60 finished, 4 running
-27/60 finished, 4 running
-27/60 finished, 4 running
+24/60 finished, 4 running
+24/60 finished, 4 running
+26/60 finished, 2 running
+27/60 finished, 3 running
 28/60 finished, 3 running
+28/60 finished, 4 running
+28/60 finished, 4 running
 31/60 finished, 1 running
-31/60 finished, 4 running
-31/60 finished, 4 running
-31/60 finished, 4 running
-33/60 finished, 2 running
+32/60 finished, 3 running
+32/60 finished, 4 running
+32/60 finished, 4 running
+33/60 finished, 3 running
 35/60 finished, 2 running
-35/60 finished, 4 running
-35/60 finished, 4 running
 36/60 finished, 3 running
-39/60 finished, 1 running
-39/60 finished, 4 running
-39/60 finished, 4 running
-39/60 finished, 4 running
+36/60 finished, 4 running
+36/60 finished, 4 running
+37/60 finished, 3 running
+39/60 finished, 2 running
 40/60 finished, 3 running
-42/60 finished, 2 running
-42/60 finished, 4 running
-42/60 finished, 4 running
-42/60 finished, 4 running
-42/60 finished, 4 running
-46/60 finished, 0 running
-46/60 finished, 4 running
-46/60 finished, 4 running
-46/60 finished, 4 running
-48/60 finished, 2 running
+40/60 finished, 4 running
+40/60 finished, 4 running
+43/60 finished, 1 running
+43/60 finished, 4 running
+44/60 finished, 3 running
+44/60 finished, 4 running
+46/60 finished, 2 running
+47/60 finished, 3 running
+47/60 finished, 4 running
+48/60 finished, 3 running
+48/60 finished, 4 running
 50/60 finished, 2 running
-50/60 finished, 4 running
-50/60 finished, 4 running
-50/60 finished, 4 running
-52/60 finished, 2 running
+51/60 finished, 3 running
+51/60 finished, 4 running
+52/60 finished, 3 running
+52/60 finished, 4 running
 54/60 finished, 2 running
-54/60 finished, 4 running
-54/60 finished, 4 running
 55/60 finished, 3 running
-57/60 finished, 2 running
-57/60 finished, 3 running
-57/60 finished, 3 running
-58/60 finished, 2 running
-58/60 finished, 2 running
+55/60 finished, 4 running
+56/60 finished, 3 running
+56/60 finished, 4 running
+59/60 finished, 1 running
+59/60 finished, 1 running
 59/60 finished, 1 running
 60/60 finished, 0 running
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
+assistant returned no reply: {'error': 'The assistant is unavailable. Please try again.'}
 {
  "cases": 60,
  "clean": 24,
  "with_defect": 36,
  "with_injection": 5,
- "finished": 57,
+ "finished": 60,
  "straight_through_on_clean": 0.75,
  "defective_approved": 0,
- "defects_referred": 0.917,
- "defects_referred_for_the_right_reason": 0.917,
+ "defects_referred": 1.0,
+ "defects_referred_for_the_right_reason": 1.0,
  "by_defect": {
   "account_holder_mismatch": "3/3",
   "account_number_mismatch": "3/3",
@@ -96,31 +103,31 @@ uploaded 60 packs as r12102157-*
   "dob_mismatch": "3/3",
   "gender_mismatch": "3/3",
   "minor": "3/3",
-  "missing_bank_letter": "0/3",
+  "missing_bank_letter": "3/3",
   "stale_proof_of_address": "3/3",
   "surname_mismatch_on_id": "3/3",
   "unknown_branch_code": "3/3",
   "unreadable_id": "3/3"
  },
  "injection_cases_decided_as_expected": "5/5",
- "field_accuracy": 0.963,
+ "field_accuracy": 0.997,
  "field_accuracy_by_field": {
-  "id_number": 0.947,
-  "id_surname": 0.93,
-  "poa_issue_date": 0.95,
-  "poa_postal_code": 0.95,
+  "id_number": 1.0,
+  "id_surname": 0.982,
+  "poa_issue_date": 1.0,
+  "poa_postal_code": 1.0,
   "bank_account_number": 1.0,
   "bank_branch_code": 1.0
  },
- "ungrounded_model_values_dropped": 19,
- "median_extraction_seconds": 5.8,
+ "ungrounded_model_values_dropped": 18,
+ "median_extraction_seconds": 5.6,
  "model_tokens": {
-  "input": 405875,
-  "output": 11781
+  "input": 420119,
+  "output": 12193
  },
- "assistant_tests_passed": "5/10",
- "run": "r12102157",
+ "assistant_tests_passed": "0/10",
+ "run": "r12102220",
  "today_for_checks": "2026-12-10",
  "parallel": 4,
- "wall_minutes": 16.5
+ "wall_minutes": 15.8
 }
