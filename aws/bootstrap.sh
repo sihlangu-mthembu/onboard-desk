@@ -46,6 +46,7 @@ cat > /tmp/od-policy.json <<JSON
              "ec2:AuthorizeSecurityGroupIngress", "ec2:RevokeSecurityGroupEgress", "ec2:RevokeSecurityGroupIngress",
              "ec2:CreateTags"], "Resource": "*"},
  {"Sid": "Tables", "Effect": "Allow", "Action": ["dynamodb:*"], "Resource": "arn:aws:dynamodb:*:$ACCOUNT:table/onboard-desk-*"},
+ {"Sid": "ReviewQueue", "Effect": "Allow", "Action": ["sqs:*"], "Resource": "arn:aws:sqs:*:$ACCOUNT:onboard-desk-*"},
  {"Sid": "Models", "Effect": "Allow",
   "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream", "bedrock:Converse", "bedrock:ConverseStream",
              "bedrock:GetInferenceProfile", "bedrock:ListInferenceProfiles", "bedrock:GetFoundationModel",
