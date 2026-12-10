@@ -120,5 +120,6 @@ def handler(event, context):
         out = answer(case_id, str(body.get("session_id") or "default")[:64], message)
         return {"statusCode": 200, "headers": {"content-type": "application/json"}, "body": json.dumps(out)}
     except Exception as e:  # no internals to the caller
-        print("error", type(e).__name__, str(e)[:300])
+        import traceback
+        print("error", type(e).__name__, traceback.format_exc()[-1500:])
         return {"statusCode": 500, "body": json.dumps({"error": "The assistant is unavailable. Please try again."})}

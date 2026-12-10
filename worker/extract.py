@@ -22,6 +22,7 @@ from datetime import date, datetime
 import boto3
 import pytesseract
 from botocore.config import Config
+from botocore.exceptions import ClientError
 from PIL import Image
 
 REGION = os.environ.get("AWS_REGION", "eu-north-1")
@@ -104,7 +105,10 @@ def run(case_id, bucket, today=None):
     for kind in SCHEMAS:
         try:
             raw = s3.get_object(Bucket=bucket, Key=f"{prefix}/{kind}.png")["Body"].read()
-        except s3.exceptions.NoSuchKey:
+        except ClientError as e:
+            # without s3:ListBucket a missing object reads as AccessDenied; either way the page is not in the pack
+            if e.response["Error"]["Code"] not in ("NoSuchKey", "AccessDenied", "404"):
+                raise
             docs[kind] = {"present": False}
             continue
         words = ocr(Image.open(io.BytesIO(raw)))
@@ -112,19 +116,20 @@ def run(case_id, bucket, today=None):
         fields, usage = extract(bedrock, kind, raw, ocr_text)
         for k in tokens:
             tokens[k] += int(usage.get(k, 0))
-        kept, dropped, confs = {}, [], []
+        kept, dropped, confs, field_conf = {}, [], [], {}
         for k, v in fields.items():
             ok, conf = grounded(k, v, words)
             if ok:
                 kept[k] = v
                 confs.append(conf)
+                field_conf[k] = conf
             elif v:
                 dropped.append({"field": k, "model_value": v})
         doc = {"present": True, **kept, "min_confidence": min(confs) if confs else 0.0}
         if kind == "proof_of_address":
             doc["address"] = {k: doc.pop(k, "") for k in ("line1", "suburb", "city", "postal_code")}
         docs[kind] = doc
-        audit[kind] = {"ocr_words": len(words), "ungrounded": dropped, "model_fields": fields}
+        audit[kind] = {"ocr_words": len(words), "ungrounded": dropped, "model_fields": fields, "field_confidence": field_conf}
     case = {"case_id": case_id, "today": today or date.today().isoformat(), "form": form, "documents": docs}
     out = {"case": case, "audit": audit, "tokens": tokens, "seconds": round(time.time() - t0, 1)}
     s3.put_object(Bucket=bucket, Key=f"{prefix}/extraction.json", Body=json.dumps(out).encode(),
