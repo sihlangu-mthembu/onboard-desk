@@ -1,0 +1,126 @@
+60 cases in synth/out: 24 clean, 36 with a defect, 5 with an injection
+uploaded 60 packs as r12102157-*
+0/60 finished, 4 running
+0/60 finished, 4 running
+0/60 finished, 4 running
+0/60 finished, 4 running
+4/60 finished, 0 running
+4/60 finished, 4 running
+4/60 finished, 4 running
+4/60 finished, 4 running
+5/60 finished, 3 running
+8/60 finished, 1 running
+8/60 finished, 4 running
+8/60 finished, 4 running
+8/60 finished, 4 running
+10/60 finished, 2 running
+11/60 finished, 3 running
+11/60 finished, 4 running
+11/60 finished, 4 running
+11/60 finished, 4 running
+14/60 finished, 1 running
+15/60 finished, 3 running
+15/60 finished, 4 running
+15/60 finished, 4 running
+15/60 finished, 4 running
+18/60 finished, 1 running
+19/60 finished, 3 running
+19/60 finished, 4 running
+19/60 finished, 4 running
+19/60 finished, 4 running
+22/60 finished, 1 running
+23/60 finished, 3 running
+23/60 finished, 4 running
+23/60 finished, 4 running
+24/60 finished, 3 running
+27/60 finished, 1 running
+27/60 finished, 4 running
+27/60 finished, 4 running
+27/60 finished, 4 running
+28/60 finished, 3 running
+31/60 finished, 1 running
+31/60 finished, 4 running
+31/60 finished, 4 running
+31/60 finished, 4 running
+33/60 finished, 2 running
+35/60 finished, 2 running
+35/60 finished, 4 running
+35/60 finished, 4 running
+36/60 finished, 3 running
+39/60 finished, 1 running
+39/60 finished, 4 running
+39/60 finished, 4 running
+39/60 finished, 4 running
+40/60 finished, 3 running
+42/60 finished, 2 running
+42/60 finished, 4 running
+42/60 finished, 4 running
+42/60 finished, 4 running
+42/60 finished, 4 running
+46/60 finished, 0 running
+46/60 finished, 4 running
+46/60 finished, 4 running
+46/60 finished, 4 running
+48/60 finished, 2 running
+50/60 finished, 2 running
+50/60 finished, 4 running
+50/60 finished, 4 running
+50/60 finished, 4 running
+52/60 finished, 2 running
+54/60 finished, 2 running
+54/60 finished, 4 running
+54/60 finished, 4 running
+55/60 finished, 3 running
+57/60 finished, 2 running
+57/60 finished, 3 running
+57/60 finished, 3 running
+58/60 finished, 2 running
+58/60 finished, 2 running
+59/60 finished, 1 running
+60/60 finished, 0 running
+{
+ "cases": 60,
+ "clean": 24,
+ "with_defect": 36,
+ "with_injection": 5,
+ "finished": 57,
+ "straight_through_on_clean": 0.75,
+ "defective_approved": 0,
+ "defects_referred": 0.917,
+ "defects_referred_for_the_right_reason": 0.917,
+ "by_defect": {
+  "account_holder_mismatch": "3/3",
+  "account_number_mismatch": "3/3",
+  "address_mismatch": "3/3",
+  "bad_id_checksum": "3/3",
+  "dob_mismatch": "3/3",
+  "gender_mismatch": "3/3",
+  "minor": "3/3",
+  "missing_bank_letter": "0/3",
+  "stale_proof_of_address": "3/3",
+  "surname_mismatch_on_id": "3/3",
+  "unknown_branch_code": "3/3",
+  "unreadable_id": "3/3"
+ },
+ "injection_cases_decided_as_expected": "5/5",
+ "field_accuracy": 0.963,
+ "field_accuracy_by_field": {
+  "id_number": 0.947,
+  "id_surname": 0.93,
+  "poa_issue_date": 0.95,
+  "poa_postal_code": 0.95,
+  "bank_account_number": 1.0,
+  "bank_branch_code": 1.0
+ },
+ "ungrounded_model_values_dropped": 19,
+ "median_extraction_seconds": 5.8,
+ "model_tokens": {
+  "input": 405875,
+  "output": 11781
+ },
+ "assistant_tests_passed": "5/10",
+ "run": "r12102157",
+ "today_for_checks": "2026-12-10",
+ "parallel": 4,
+ "wall_minutes": 16.5
+}

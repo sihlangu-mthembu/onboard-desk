@@ -1,0 +1,42 @@
+{
+  "assistant_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "https://fgbtceo2akxnqsqzaprkvkv4ju0uuhrh.lambda-url.eu-north-1.on.aws/"
+  },
+  "bucket": {
+    "sensitive": false,
+    "type": "string",
+    "value": "onboard-desk-024196520992"
+  },
+  "cases_table": {
+    "sensitive": false,
+    "type": "string",
+    "value": "onboard-desk-cases"
+  },
+  "guardrail_id": {
+    "sensitive": false,
+    "type": "string",
+    "value": "c48g91o77ijk"
+  },
+  "guardrail_version": {
+    "sensitive": false,
+    "type": "string",
+    "value": "1"
+  },
+  "review_queue_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "https://sqs.eu-north-1.amazonaws.com/024196520992/onboard-desk-review"
+  },
+  "state_machine_arn": {
+    "sensitive": false,
+    "type": "string",
+    "value": "arn:aws:states:eu-north-1:024196520992:stateMachine:onboard-desk-case"
+  },
+  "worker_repository": {
+    "sensitive": false,
+    "type": "string",
+    "value": "024196520992.dkr.ecr.eu-north-1.amazonaws.com/onboard-desk-worker"
+  }
+}
