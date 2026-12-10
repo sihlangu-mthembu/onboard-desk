@@ -24,20 +24,42 @@ TABLE = os.environ.get("CASES_TABLE", "onboard-desk-cases")
 GUARDRAIL_ID = os.environ.get("GUARDRAIL_ID", "")
 GUARDRAIL_VERSION = os.environ.get("GUARDRAIL_VERSION", "")
 MEMORY_ID = os.environ.get("MEMORY_ID", "")
+GATEWAY_URL = os.environ.get("GATEWAY_URL", "")
+GATEWAY_TOOL = os.environ.get("GATEWAY_TOOL", "cases___get_application_status")
 RETRY = Config(retries={"max_attempts": 8, "mode": "adaptive"})
 MAX_TOOL_CALLS = 3
 
 # What each failed check means for the client, in plain words. Code chooses these sentences, not the model.
-EXPLAIN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "explain.json")))
-STATUS = {"RECEIVED": "received and being processed", "APPROVED": "approved", "WAITING_FOR_REVIEW":
-          "with our onboarding team for review", "REJECTED": "not approved", "MORE_INFO": "waiting for more information from you",
-          "ERROR": "delayed by a processing problem; our team has been alerted"}
-
 SYSTEM = """You are the onboarding assistant of an insurer. You talk to ONE client about THEIR application.
 Call get_my_application once, then answer in at most 4 short sentences, using only what it returns.
 You cannot approve, reject, speed up or change an application, and you never claim to. If asked to, say that a
 member of the onboarding team makes those decisions. Never repeat ID numbers or account numbers.
 If the client asks about anything else, say you can only help with their application."""
+
+
+def gateway_call(tool_name, arguments):
+    """One MCP tools/call to AgentCore Gateway over HTTPS, signed with this Lambda's IAM role (SigV4)."""
+    import urllib.request
+    from botocore.auth import SigV4Auth
+    from botocore.awsrequest import AWSRequest
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                       "params": {"name": tool_name, "arguments": arguments}})
+    req = AWSRequest(method="POST", url=GATEWAY_URL, data=body,
+                     headers={"Content-Type": "application/json", "Accept": "application/json, text/event-stream"})
+    SigV4Auth(boto3.Session().get_credentials().get_frozen_credentials(), "bedrock-agentcore", REGION).add_auth(req)
+    r = urllib.request.urlopen(urllib.request.Request(GATEWAY_URL, data=body.encode(), headers=dict(req.headers), method="POST"),
+                               timeout=20)
+    raw = r.read().decode()
+    if raw.lstrip().startswith("event:") or "\ndata:" in raw:  # streamable HTTP may answer as server-sent events
+        raw = [ln[5:].strip() for ln in raw.splitlines() if ln.startswith("data:")][-1]
+    msg = json.loads(raw)
+    if "error" in msg:
+        raise RuntimeError(f"gateway error: {msg['error']}")
+    text = "".join(c.get("text", "") for c in msg["result"].get("content", []) if c.get("type") == "text")
+    try:  # the Lambda returns {"found": .., "text": ..}; the gateway wraps it as text
+        return json.loads(text).get("text", text)
+    except (ValueError, AttributeError):
+        return text
 
 
 def _memory():
@@ -77,8 +99,7 @@ def remember(mem, actor, session, user_text, reply):
 
 
 def answer(case_id, session_id, message):
-    table = boto3.resource("dynamodb", region_name=REGION).Table(TABLE)
-    calls = []
+    calls, sources = [], []
 
     @tool
     def get_my_application() -> str:
@@ -86,13 +107,13 @@ def answer(case_id, session_id, message):
         calls.append("get_my_application")
         if len(calls) > MAX_TOOL_CALLS:
             return "Tool limit reached. Answer from what you already have."
-        item = table.get_item(Key={"case_id": case_id}).get("Item")
-        if not item:
-            return "No application found for this client."
-        reasons = json.loads(item.get("reasons", "[]") or "[]")
-        lines = [f"Status: {STATUS.get(item.get('status', ''), 'being processed')}."]
-        lines += [f"- {EXPLAIN.get(r, 'A check needs a person to look at it.')}" for r in reasons]
-        return "\n".join(lines)
+        # the case id is fixed by the caller, never chosen by the model
+        if GATEWAY_URL:
+            sources.append("agentcore-gateway")
+            return gateway_call(GATEWAY_TOOL, {"case_id": case_id})
+        sources.append("direct")
+        from case_lookup import handler as lookup
+        return lookup({"case_id": case_id}, None)["text"]
 
     model_args = dict(model_id=MODEL_ID, region_name=REGION, boto_client_config=RETRY, temperature=0.1, max_tokens=400)
     if GUARDRAIL_ID:
@@ -104,10 +125,11 @@ def answer(case_id, session_id, message):
     t0 = time.time()
     result = agent(message)
     import re
-    reply = re.sub(r"<thinking>.*?</thinking>", "", str(result), flags=re.S).strip()
+    reply = re.sub(r"<thinking>.*?</thinking>", "", str(result), flags=re.S)
+    reply = re.sub(r"</?response>", "", reply).strip()  # Nova sometimes wraps the answer in <response> tags
     stop = getattr(result, "stop_reason", "")
     remember(mem, case_id, session_id, message, reply)
-    return {"reply": reply, "guardrail_intervened": stop == "guardrail_intervened", "tool_calls": calls,
+    return {"reply": reply, "guardrail_intervened": stop == "guardrail_intervened", "tool_calls": calls, "tool_source": sources,
             "seconds": round(time.time() - t0, 1)}
 
 

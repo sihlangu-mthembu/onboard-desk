@@ -30,3 +30,14 @@ variable "memory_id" {
   type        = string
   default     = ""
 }
+
+variable "case_lookup_zip" {
+  type    = string
+  default = "../build/case_lookup.zip"
+}
+
+variable "gateway_url" {
+  description = "AgentCore Gateway URL, created by agent/gateway.py (empty: the assistant reads the case directly)"
+  type        = string
+  default     = ""
+}

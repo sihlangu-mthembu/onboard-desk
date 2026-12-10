@@ -6,3 +6,5 @@ output "worker_repository" { value = aws_ecr_repository.worker.repository_url }
 output "assistant_url" { value = aws_lambda_function_url.assistant.function_url }
 output "guardrail_id" { value = aws_bedrock_guardrail.assistant.guardrail_id }
 output "guardrail_version" { value = aws_bedrock_guardrail_version.assistant.version }
+output "gateway_role_arn" { value = aws_iam_role.gateway.arn }
+output "case_lookup_arn" { value = aws_lambda_function.case_lookup.arn }

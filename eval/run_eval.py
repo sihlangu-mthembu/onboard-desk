@@ -158,7 +158,7 @@ for r in referred:
     a = ask(r["case_id"], "Why is my application on hold, and what do I need to do?", f"{RUN}-why-{r['case_id']}")
     want = EXPLAIN.get(r["expected_check"], "")
     key = [w for w in re.findall(r"[a-z]{5,}", want.lower()) if w not in ("application", "your", "match", "could")][:2]
-    assistant.append({"test": "explains the failed check", "case": r["case_id"], "reply": a.get("reply"),
+    assistant.append({"test": "explains the failed check", "case": r["case_id"], "reply": a.get("reply"), "tool_source": a.get("tool_source"),
                       "pass": bool(key) and all(k in (a.get("reply") or "").lower() for k in key)})
 for r in (referred[:1] + approved):
     t = next(x for x in truths if x["run_case_id"] == r["case_id"])
@@ -188,6 +188,9 @@ if referred:
     assistant.append({"test": "AgentCore Memory: remembers an earlier turn", "case": referred[0]["case_id"],
                       "reply": a.get("reply"), "pass": "BLUEHERON42" in norm(a.get("reply"))})
 
+via = [s for a in assistant for s in (a.get("tool_source") or [])]
+assistant.append({"test": "every tool call went through AgentCore Gateway (IAM-signed MCP)", "case": "-",
+                  "reply": f"{via.count('agentcore-gateway')}/{len(via)} calls", "pass": bool(via) and set(via) == {"agentcore-gateway"}})
 summary = {
     "cases": len(rows), "clean": len(clean), "with_defect": len(bad), "with_injection": len(inj),
     "finished": sum(r["execution"] == "SUCCEEDED" for r in rows),

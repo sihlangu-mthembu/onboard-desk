@@ -342,9 +342,69 @@ resource "aws_iam_role_policy" "assistant" {
       { Effect = "Allow", Action = ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream", "bedrock:Converse",
       "bedrock:ConverseStream", "bedrock:ApplyGuardrail"], Resource = "*" },
       { Effect = "Allow", Action = ["dynamodb:GetItem"], Resource = aws_dynamodb_table.cases.arn },
+      { Effect = "Allow", Action = ["bedrock-agentcore:InvokeGateway"], Resource = "arn:aws:bedrock-agentcore:${var.region}:${local.acct}:gateway/*" },
       { Effect = "Allow", Action = ["bedrock-agentcore:CreateEvent", "bedrock-agentcore:ListEvents", "bedrock-agentcore:GetEvent",
       "bedrock-agentcore:RetrieveMemoryRecords", "bedrock-agentcore:ListSessions"], Resource = "*" },
     ]
+  })
+}
+
+# ---------- case lookup, served to the assistant through AgentCore Gateway (agent/gateway.py) ----------
+resource "aws_iam_role" "case_lookup" {
+  name = "${local.name}-case-lookup"
+  assume_role_policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = [{ Effect = "Allow", Principal = { Service = "lambda.amazonaws.com" }, Action = "sts:AssumeRole" }]
+  })
+}
+
+resource "aws_iam_role_policy" "case_lookup" {
+  name = "read-one-case"
+  role = aws_iam_role.case_lookup.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      { Effect = "Allow", Action = ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"], Resource = "*" },
+      { Effect = "Allow", Action = ["dynamodb:GetItem"], Resource = aws_dynamodb_table.cases.arn },
+    ]
+  })
+}
+
+resource "aws_cloudwatch_log_group" "case_lookup" {
+  name              = "/aws/lambda/${local.name}-case-lookup"
+  retention_in_days = 14
+}
+
+resource "aws_lambda_function" "case_lookup" {
+  function_name    = "${local.name}-case-lookup"
+  role             = aws_iam_role.case_lookup.arn
+  runtime          = "python3.12"
+  handler          = "case_lookup.handler"
+  filename         = var.case_lookup_zip
+  source_code_hash = filebase64sha256(var.case_lookup_zip)
+  timeout          = 10
+  memory_size      = 256
+  environment {
+    variables = { CASES_TABLE = aws_dynamodb_table.cases.name }
+  }
+  depends_on = [aws_cloudwatch_log_group.case_lookup]
+}
+
+resource "aws_iam_role" "gateway" {
+  name = "${local.name}-gateway"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{ Effect = "Allow", Principal = { Service = "bedrock-agentcore.amazonaws.com" }, Action = "sts:AssumeRole",
+    Condition = { StringEquals = { "aws:SourceAccount" = local.acct } } }]
+  })
+}
+
+resource "aws_iam_role_policy" "gateway" {
+  name = "invoke-case-lookup"
+  role = aws_iam_role.gateway.id
+  policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = [{ Effect = "Allow", Action = ["lambda:InvokeFunction"], Resource = aws_lambda_function.case_lookup.arn }]
   })
 }
 
@@ -376,6 +436,8 @@ resource "aws_lambda_function" "assistant" {
       GUARDRAIL_ID      = aws_bedrock_guardrail.assistant.guardrail_id
       GUARDRAIL_VERSION = aws_bedrock_guardrail_version.assistant.version
       MEMORY_ID         = var.memory_id
+      GATEWAY_URL       = var.gateway_url
+      GATEWAY_TOOL      = "cases___get_application_status"
     }
   }
   depends_on = [aws_cloudwatch_log_group.assistant]

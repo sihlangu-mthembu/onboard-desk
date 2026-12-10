@@ -32,6 +32,17 @@ jobs:
         run: python tests/test_rules_on_synthetic.py
       - name: Grounding check on real OCR output
         run: python tests/test_grounding.py
+      - name: AgentCore Runtime package (linux/arm64) serves the Runtime contract
+        run: |
+          docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null
+          docker buildx build --platform linux/arm64 --load -t assistant-runtime -f agent/runtime/Dockerfile agent
+          docker run -d --platform linux/arm64 -p 8080:8080 --name rt assistant-runtime
+          for i in $(seq 1 60); do curl -sf localhost:8080/ping && break; sleep 2; done; echo
+          curl -sf localhost:8080/ping | tee /tmp/ping.json; echo
+          grep -q Healthy /tmp/ping.json
+          curl -sf -X POST localhost:8080/invocations -H 'Content-Type: application/json' -d '{"message": "hello"}' | tee /tmp/inv.json; echo
+          grep -q "case_id and message are required" /tmp/inv.json
+          docker rm -f rt >/dev/null
       - uses: hashicorp/setup-terraform@v3
         with: { terraform_version: "1.11.4" }
       - run: terraform fmt -check -recursive -diff infra || echo "::warning::terraform fmt would change infra/ (style only)"
@@ -56,8 +67,9 @@ jobs:
           (cd validator && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ../build/bootstrap .)
           (cd build && zip -q validator.zip bootstrap)
           pip install -q -r agent/requirements.txt -t build/assistant --platform manylinux2014_x86_64 --only-binary=:all: --python-version 3.12
-          cp agent/handler.py agent/explain.json build/assistant/
+          cp agent/handler.py agent/case_lookup.py agent/explain.json build/assistant/
           (cd build/assistant && zip -qr9 ../assistant.zip . -x '*/__pycache__/*')
+          (cd agent && zip -q ../build/case_lookup.zip case_lookup.py explain.json)
           ls -la build/*.zip
       - uses: aws-actions/configure-aws-credentials@v4
         with: { role-to-assume: "${{ env.ROLE_ARN }}", aws-region: "${{ env.AWS_REGION }}" }
@@ -68,6 +80,13 @@ jobs:
         run: |
           terraform init -input=false -backend-config="bucket=$TF_STATE_BUCKET" -backend-config="key=onboard-desk/terraform.tfstate" \
             -backend-config="region=$AWS_REGION" -backend-config="use_lockfile=true"
+          # A run cancelled mid-apply can leave its lock file behind. Runs never overlap (concurrency group above),
+          # so a lock older than 30 minutes is stale.
+          LOCK="onboard-desk/terraform.tfstate.tflock"
+          if T=$(aws s3api head-object --bucket "$TF_STATE_BUCKET" --key "$LOCK" --query LastModified --output text 2>/dev/null); then
+            AGE=$(( $(date +%s) - $(date -d "$T" +%s) )); echo "lock file is ${AGE}s old"
+            if [ "$AGE" -gt 1800 ]; then aws s3 rm "s3://$TF_STATE_BUCKET/$LOCK"; echo "removed stale lock"; fi
+          fi
           terraform apply -input=false -auto-approve -no-color -target=aws_ecr_repository.worker -var="worker_image_tag=${GITHUB_SHA}"
       - name: Build and push the extraction worker image
         run: |
@@ -88,6 +107,15 @@ jobs:
           terraform validate
           terraform apply -input=false -auto-approve -no-color -var="worker_image_tag=${GITHUB_SHA}" \
             -var="memory_id=${{ steps.memory.outputs.id }}" 2>&1 | tail -60 | tee ../results/terraform.log
+      - name: AgentCore Gateway in front of the case lookup, then point the assistant at it
+        working-directory: infra
+        run: |
+          set -o pipefail
+          GW=$(python ../agent/gateway.py "$(terraform output -raw gateway_role_arn)" "$(terraform output -raw case_lookup_arn)" | tail -1)
+          echo "$GW" | tee ../results/gateway.json
+          terraform apply -input=false -auto-approve -no-color -var="worker_image_tag=${GITHUB_SHA}" \
+            -var="memory_id=${{ steps.memory.outputs.id }}" -var="gateway_url=$(echo "$GW" | python -c 'import json,sys;print(json.load(sys.stdin)["url"])')" \
+            2>&1 | tail -20 | tee -a ../results/terraform.log
       - id: out
         working-directory: infra
         run: |
