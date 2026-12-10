@@ -3,8 +3,8 @@
 # Creates or updates: IAM role onboard-desk-github that only that repository can assume, scoped to onboard-desk-*
 # resources, and a versioned, private S3 bucket for its Terraform state. Safe to re-run.
 #
-# Regions: eu-north-1 (Stockholm) for S3, DynamoDB, Lambda, ECS, Step Functions, Bedrock; eu-central-1 (Frankfurt)
-# for Textract and Bedrock AgentCore Runtime, which Stockholm does not offer.
+# Region: eu-north-1 (Stockholm), the only region this AWS organisation allows (its SCP denies the rest,
+# including Textract in Frankfurt).
 set -euo pipefail
 REPO="sihlangu-mthembu/onboard-desk"
 REPO_WITH_IDS="sihlangu-mthembu@214540732/onboard-desk@1491856350"
@@ -85,8 +85,4 @@ if ! aws s3api head-bucket --bucket "$STATE_BUCKET" 2>/dev/null; then
   echo "Created Terraform state bucket $STATE_BUCKET"
 fi
 
-echo "Checking Textract in Frankfurt ..."
-aws textract detect-document-text --region eu-central-1 \
-  --document "Bytes=iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC" \
-  --query 'DocumentMetadata.Pages' --output text >/dev/null && echo "Textract OK" || echo "Textract test failed: send a screenshot"
 echo "DONE. Role: arn:aws:iam::$ACCOUNT:role/$ROLE   State bucket: $STATE_BUCKET"
