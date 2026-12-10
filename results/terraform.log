@@ -1,0 +1,60 @@
+aws_iam_role.assistant: Creation complete after 0s [id=onboard-desk-assistant]
+aws_iam_role.worker_task: Creating...
+aws_cloudwatch_log_group.assistant: Creation complete after 1s [id=/aws/lambda/onboard-desk-assistant]
+aws_iam_role.validator: Creating...
+aws_cloudwatch_log_group.sfn: Creation complete after 1s [id=/aws/states/onboard-desk-case]
+aws_s3_bucket.cases: Creating...
+aws_iam_role.worker_task: Creation complete after 1s [id=onboard-desk-worker-task]
+aws_cloudwatch_log_group.validator: Creation complete after 1s [id=/aws/lambda/onboard-desk-validator]
+aws_cloudwatch_log_group.worker: Creation complete after 1s [id=/ecs/onboard-desk-worker]
+aws_iam_role_policy.worker_exec: Creating...
+aws_iam_role.validator: Creation complete after 0s [id=onboard-desk-validator]
+aws_iam_role_policy.validator: Creating...
+aws_lambda_function.validator: Creating...
+aws_iam_role_policy.worker_exec: Creation complete after 0s [id=onboard-desk-worker-exec:pull-and-log]
+aws_iam_role_policy.validator: Creation complete after 0s [id=onboard-desk-validator:logs]
+aws_sns_topic.alerts: Creation complete after 1s [id=arn:aws:sns:eu-north-1:024196520992:onboard-desk-alerts]
+aws_sns_topic_subscription.email: Creating...
+aws_cloudwatch_metric_alarm.ungrounded: Creating...
+aws_bedrock_guardrail.assistant: Creation complete after 1s [name=onboard-desk-assistant]
+aws_bedrock_guardrail_version.assistant: Creating...
+aws_sns_topic_subscription.email: Creation complete after 0s [id=arn:aws:sns:eu-north-1:024196520992:onboard-desk-alerts:6d574876-c355-4e74-b729-33f9669b7831]
+aws_cloudwatch_metric_alarm.ungrounded: Creation complete after 1s [id=onboard-desk-ungrounded-fields]
+aws_bedrock_guardrail_version.assistant: Creation complete after 2s
+aws_security_group.worker: Creation complete after 3s [id=sg-010e49a3c3ffd1364]
+aws_s3_bucket.cases: Creation complete after 3s [id=onboard-desk-024196520992]
+aws_s3_bucket_public_access_block.cases: Creating...
+aws_iam_role_policy.worker_task: Creating...
+aws_ecs_task_definition.worker: Creating...
+aws_s3_object.assistant_package: Creating...
+aws_s3_bucket_lifecycle_configuration.cases: Creating...
+aws_iam_role_policy.worker_task: Creation complete after 0s [id=onboard-desk-worker-task:read-case-call-model]
+aws_ecs_task_definition.worker: Creation complete after 0s [id=onboard-desk-worker]
+aws_s3_bucket_public_access_block.cases: Creation complete after 0s [id=onboard-desk-024196520992]
+aws_s3_object.assistant_package: Creation complete after 2s [id=onboard-desk-024196520992/lambda/assistant-3a901757b04e9ee22ce8f4a9c08f83fde0ac1c8f9b51f9417b9343c72cff2c44.zip]
+aws_dynamodb_table.cases: Still creating... [10s elapsed]
+aws_ecs_cluster.main: Still creating... [10s elapsed]
+aws_lambda_function.validator: Still creating... [10s elapsed]
+aws_ecs_cluster.main: Creation complete after 11s [id=arn:aws:ecs:eu-north-1:024196520992:cluster/onboard-desk]
+aws_dynamodb_table.cases: Creation complete after 12s [id=onboard-desk-cases]
+aws_iam_role_policy.assistant: Creating...
+aws_lambda_function.assistant: Creating...
+aws_iam_role_policy.assistant: Creation complete after 0s [id=onboard-desk-assistant:read-case-talk]
+aws_s3_bucket_lifecycle_configuration.cases: Still creating... [10s elapsed]
+aws_lambda_function.assistant: Creation complete after 7s [id=onboard-desk-assistant]
+aws_lambda_function_url.assistant: Creating...
+aws_lambda_function_url.assistant: Creation complete after 1s [id=onboard-desk-assistant]
+aws_lambda_function.validator: Still creating... [20s elapsed]
+aws_lambda_function.validator: Creation complete after 20s [id=onboard-desk-validator]
+aws_s3_bucket_lifecycle_configuration.cases: Still creating... [20s elapsed]
+aws_s3_bucket_lifecycle_configuration.cases: Still creating... [30s elapsed]
+aws_s3_bucket_lifecycle_configuration.cases: Still creating... [40s elapsed]
+aws_s3_bucket_lifecycle_configuration.cases: Still creating... [50s elapsed]
+aws_s3_bucket_lifecycle_configuration.cases: Creation complete after 57s [id=onboard-desk-024196520992]
+
+Error: creating SQS Queue (onboard-desk-review): operation error SQS: CreateQueue, https response error StatusCode: 403, RequestID: edd3e459-7280-510a-bdf5-87cc6eecde99, api error AccessDenied: User: arn:aws:sts::024196520992:assumed-role/onboard-desk-github/GitHubActions is not authorized to perform: sqs:createqueue on resource: arn:aws:sqs:eu-north-1:024196520992:onboard-desk-review because no identity-based policy allows the sqs:createqueue action
+
+  with aws_sqs_queue.review,
+  on main.tf line 63, in resource "aws_sqs_queue" "review":
+  63: resource "aws_sqs_queue" "review" {
+
