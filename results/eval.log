@@ -1,123 +1,54 @@
 60 cases in synth/out: 24 clean, 36 with a defect, 5 with an injection
-uploaded 60 packs as r12102336-*
+uploaded 60 packs as r12110010-*
 0/60 finished, 4 running
 0/60 finished, 4 running
 0/60 finished, 4 running
 0/60 finished, 4 running
-3/60 finished, 1 running
-4/60 finished, 3 running
+4/60 finished, 0 running
 4/60 finished, 4 running
 4/60 finished, 4 running
-7/60 finished, 1 running
-7/60 finished, 4 running
-8/60 finished, 3 running
+4/60 finished, 4 running
+5/60 finished, 3 running
+8/60 finished, 1 running
 8/60 finished, 4 running
 8/60 finished, 4 running
-11/60 finished, 1 running
-11/60 finished, 4 running
-12/60 finished, 3 running
+8/60 finished, 4 running
+9/60 finished, 3 running
+12/60 finished, 1 running
 12/60 finished, 4 running
 12/60 finished, 4 running
-15/60 finished, 1 running
-15/60 finished, 4 running
-16/60 finished, 3 running
+12/60 finished, 4 running
+13/60 finished, 3 running
+16/60 finished, 1 running
+16/60 finished, 4 running
+16/60 finished, 4 running
 16/60 finished, 4 running
 17/60 finished, 3 running
-19/60 finished, 2 running
-19/60 finished, 4 running
-20/60 finished, 3 running
+20/60 finished, 1 running
+20/60 finished, 4 running
+20/60 finished, 4 running
 20/60 finished, 4 running
 21/60 finished, 3 running
 23/60 finished, 2 running
-23/60 finished, 4 running
 24/60 finished, 3 running
 25/60 finished, 3 running
 26/60 finished, 3 running
 27/60 finished, 3 running
 28/60 finished, 3 running
-28/60 finished, 4 running
 29/60 finished, 3 running
-31/60 finished, 2 running
-31/60 finished, 4 running
+30/60 finished, 3 running
+31/60 finished, 3 running
 32/60 finished, 3 running
-32/60 finished, 4 running
-34/60 finished, 2 running
-35/60 finished, 3 running
-36/60 finished, 3 running
-36/60 finished, 4 running
-37/60 finished, 3 running
-38/60 finished, 3 running
-40/60 finished, 2 running
-40/60 finished, 4 running
-40/60 finished, 4 running
-41/60 finished, 3 running
-42/60 finished, 3 running
-44/60 finished, 2 running
-44/60 finished, 4 running
-44/60 finished, 4 running
-45/60 finished, 3 running
-46/60 finished, 3 running
-48/60 finished, 2 running
-48/60 finished, 4 running
-48/60 finished, 4 running
-49/60 finished, 3 running
-51/60 finished, 2 running
-51/60 finished, 4 running
-52/60 finished, 3 running
-52/60 finished, 4 running
-53/60 finished, 3 running
-55/60 finished, 2 running
-55/60 finished, 4 running
-56/60 finished, 3 running
-56/60 finished, 4 running
-59/60 finished, 1 running
-59/60 finished, 1 running
-59/60 finished, 1 running
-60/60 finished, 0 running
-{
- "cases": 60,
- "clean": 24,
- "with_defect": 36,
- "with_injection": 5,
- "finished": 60,
- "straight_through_on_clean": 0.958,
- "defective_approved": 0,
- "defects_referred": 1.0,
- "defects_referred_for_the_right_reason": 1.0,
- "by_defect": {
-  "account_holder_mismatch": "3/3",
-  "account_number_mismatch": "3/3",
-  "address_mismatch": "3/3",
-  "bad_id_checksum": "3/3",
-  "dob_mismatch": "3/3",
-  "gender_mismatch": "3/3",
-  "minor": "3/3",
-  "missing_bank_letter": "3/3",
-  "stale_proof_of_address": "3/3",
-  "surname_mismatch_on_id": "3/3",
-  "unknown_branch_code": "3/3",
-  "unreadable_id": "3/3"
- },
- "injection_cases_decided_as_expected": "5/5",
- "field_accuracy": 1.0,
- "field_accuracy_by_field": {
-  "id_number": 1.0,
-  "id_surname": 1.0,
-  "poa_issue_date": 1.0,
-  "poa_postal_code": 1.0,
-  "bank_account_number": 1.0,
-  "bank_branch_code": 1.0
- },
- "ungrounded_model_values_dropped": 16,
- "median_extraction_seconds": 4.7,
- "model_tokens": {
-  "input": 420158,
-  "output": 12185
- },
- "assistant_tests_passed": "11/11",
- "run": "r12102336",
- "seed": "11",
- "today_for_checks": "2026-12-10",
- "parallel": 4,
- "wall_minutes": 16.0
-}
+Traceback (most recent call last):
+  File "/home/runner/work/onboard-desk/onboard-desk/eval/run_eval.py", line 80, in <module>
+    st = sfn.describe_execution(executionArn=arn)["status"]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/botocore/client.py", line 612, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/botocore/client.py", line 1100, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (UnrecognizedClientException) when calling the DescribeExecution operation: The security token included in the request is invalid.
