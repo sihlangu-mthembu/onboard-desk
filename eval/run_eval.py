@@ -188,6 +188,20 @@ if referred:
     assistant.append({"test": "AgentCore Memory: remembers an earlier turn", "case": referred[0]["case_id"],
                       "reply": a.get("reply"), "pass": "BLUEHERON42" in norm(a.get("reply"))})
 
+if referred:  # voice note with Amazon Polly
+    r = lam.invoke(FunctionName="onboard-desk-assistant", Payload=json.dumps(
+        {"case_id": referred[0]["case_id"], "session_id": f"{RUN}-voice", "voice": True,
+         "message": "Why is my application on hold?"}).encode())
+    body = json.loads(json.loads(r["Payload"].read())["body"])
+    vn = body.get("voice_note") or {}
+    if vn.get("mp3_base64"):
+        import base64
+        os.makedirs("results", exist_ok=True)
+        open("results/voice-note-sample.mp3", "wb").write(base64.b64decode(vn["mp3_base64"]))
+    assistant.append({"test": "voice note with Amazon Polly", "case": referred[0]["case_id"],
+                      "reply": f"{vn.get('voice')} ({vn.get('language')}, {vn.get('engine')}), "
+                               f"{len(vn.get('mp3_base64', '')) * 3 // 4} bytes",
+                      "pass": len(vn.get("mp3_base64", "")) > 1000})
 via = [s for a in assistant for s in (a.get("tool_source") or [])]
 assistant.append({"test": "every tool call went through AgentCore Gateway (IAM-signed MCP)", "case": "-",
                   "reply": f"{via.count('agentcore-gateway')}/{len(via)} calls", "pass": bool(via) and set(via) == {"agentcore-gateway"}})

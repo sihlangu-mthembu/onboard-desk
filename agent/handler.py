@@ -133,6 +133,21 @@ def answer(case_id, session_id, message):
             "seconds": round(time.time() - t0, 1)}
 
 
+def speak(text):
+    """The reply as an MP3 voice note with Amazon Polly, in a South African English voice where the region offers one."""
+    import base64
+    polly = boto3.client("polly", region_name=REGION, config=RETRY)
+    voices = polly.describe_voices(LanguageCode="en-ZA").get("Voices", [])
+    if voices:
+        v = voices[0]
+        engine = "neural" if "neural" in v.get("SupportedEngines", []) else "standard"
+    else:  # no South African voice here: fall back to British English
+        v = next(x for x in polly.describe_voices(LanguageCode="en-GB")["Voices"])
+        engine = "standard"
+    audio = polly.synthesize_speech(Text=text[:1500], OutputFormat="mp3", VoiceId=v["Id"], Engine=engine)["AudioStream"].read()
+    return {"voice": v["Id"], "language": v.get("LanguageCode"), "engine": engine, "mp3_base64": base64.b64encode(audio).decode()}
+
+
 def handler(event, context):
     try:
         body = json.loads(event.get("body") or "{}") if isinstance(event.get("body", None), str) else event
@@ -140,6 +155,8 @@ def handler(event, context):
         if not case_id or not message:
             return {"statusCode": 400, "body": json.dumps({"error": "case_id and message are required"})}
         out = answer(case_id, str(body.get("session_id") or "default")[:64], message)
+        if body.get("voice") and out.get("reply"):
+            out["voice_note"] = speak(out["reply"])
         return {"statusCode": 200, "headers": {"content-type": "application/json"}, "body": json.dumps(out)}
     except Exception as e:  # no internals to the caller
         import traceback

@@ -342,6 +342,7 @@ resource "aws_iam_role_policy" "assistant" {
       { Effect = "Allow", Action = ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream", "bedrock:Converse",
       "bedrock:ConverseStream", "bedrock:ApplyGuardrail"], Resource = "*" },
       { Effect = "Allow", Action = ["dynamodb:GetItem"], Resource = aws_dynamodb_table.cases.arn },
+      { Effect = "Allow", Action = ["polly:SynthesizeSpeech", "polly:DescribeVoices"], Resource = "*" },
       { Effect = "Allow", Action = ["bedrock-agentcore:InvokeGateway"], Resource = "arn:aws:bedrock-agentcore:${var.region}:${local.acct}:gateway/*" },
       { Effect = "Allow", Action = ["bedrock-agentcore:CreateEvent", "bedrock-agentcore:ListEvents", "bedrock-agentcore:GetEvent",
       "bedrock-agentcore:RetrieveMemoryRecords", "bedrock-agentcore:ListSessions"], Resource = "*" },
