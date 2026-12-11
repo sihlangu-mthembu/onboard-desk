@@ -19,7 +19,6 @@ import subprocess
 import sys
 import time
 
-import boto3
 from botocore.config import Config
 
 BUCKET, SFN_ARN, QUEUE, TABLE = sys.argv[1:5]
@@ -29,9 +28,13 @@ TODAY = "2026-12-10"  # the synthetic packs are dated relative to this day
 PARALLEL = int(os.environ.get("PARALLEL", "4"))
 RUN = time.strftime("r%m%d%H%M")
 cfg = Config(retries={"max_attempts": 10, "mode": "adaptive"})
-s3, sfn, sqs = (boto3.client(x, region_name=REGION, config=cfg) for x in ("s3", "stepfunctions", "sqs"))
-lam = boto3.client("lambda", region_name=REGION, config=cfg)
-table = boto3.resource("dynamodb", region_name=REGION).Table(TABLE)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gh_session import session  # noqa: E402
+
+SESSION = session(REGION)  # renews itself in GitHub Actions: the evaluation can outlive a one-hour session
+s3, sfn, sqs = (SESSION.client(x, config=cfg) for x in ("s3", "stepfunctions", "sqs"))
+lam = SESSION.client("lambda", config=cfg)
+table = SESSION.resource("dynamodb").Table(TABLE)
 mean = lambda xs: round(sum(xs) / len(xs), 3) if xs else None  # noqa: E731
 
 # ---- 1. packs ----
@@ -224,7 +227,7 @@ summary = {
 }
 os.makedirs("results", exist_ok=True)
 for fn in ("onboard-desk-assistant", "onboard-desk-validator"):  # recent errors, for debugging a failed run
-    logs = boto3.client("logs", region_name=REGION)
+    logs = SESSION.client("logs")
     try:
         ev = logs.filter_log_events(logGroupName=f"/aws/lambda/{fn}", startTime=int((t_start - 300) * 1000),
                                     filterPattern="?error ?Error ?ERROR ?Traceback ?Exception").get("events", [])
