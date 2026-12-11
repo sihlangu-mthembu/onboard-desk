@@ -6,30 +6,51 @@ import base64
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 
 base, pk, sk = sys.argv[1:4]
-auth = "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()
+project = sys.argv[4] if len(sys.argv) > 4 else "onboard-desk"
+HEADERS = {"Authorization": f"Bearer {sk}", "langfuse-project-id": project}
+BASIC = {"Authorization": "Basic " + base64.b64encode(f"{pk}:{sk}".encode()).decode()}
+shown = False
 
 
-def get(path):
-    req = urllib.request.Request(base + path, headers={"Authorization": auth})
+def get(path, headers):
+    req = urllib.request.Request(base + path, headers=headers)
     return json.load(urllib.request.urlopen(req, timeout=20))
 
 
+def usage_of(o):
+    u = o.get("usageDetails") or o.get("usage_details") or o.get("usage") or {}
+    if isinstance(u, str):
+        u = json.loads(u)
+    return u
+
+
 def observations():
-    out = []
-    for t in get("/api/public/traces?limit=50")["data"]:
-        full = get(f"/api/public/traces/{t['id']}")
-        for o in full.get("observations", []):
-            out.append({"trace": t["id"], "trace_name": t.get("name"), "name": o.get("name"), "type": o.get("type"),
-                        "model": o.get("model"), "usage": o.get("usageDetails") or o.get("usage"),
-                        "latency_s": o.get("latency")})
-    return out
+    """Langfuse v4 read path: /api/public/v2/observations (rows, one per span), grouped by trace id."""
+    global shown
+    rows = []
+    for fields in ("core,basic,usage,model", None):
+        q = "/api/public/v2/observations?limit=200" + (f"&fields={fields}" if fields else "")
+        try:
+            body = get(q, HEADERS)
+            rows = body.get("data", body if isinstance(body, list) else [])
+            break
+        except urllib.error.HTTPError as e:
+            last = e
+    else:
+        raise last
+    if rows and not shown:
+        print("observation fields:", sorted(rows[0].keys()))
+        shown = True
+    return [{"trace": o.get("traceId") or o.get("trace_id"), "name": o.get("name"), "type": o.get("type"),
+             "model": o.get("providedModelName") or o.get("model"), "usage": usage_of(o)} for o in rows]
 
 
 need = {"agent run": lambda o: (o["name"] or "").startswith("invoke_agent"),
-        "model call with tokens": lambda o: o["name"] == "chat" and (o["usage"] or {}).get("input") == 812,
+        "model call with tokens": lambda o: o["name"] == "chat" and 812 in [v for k, v in (o["usage"] or {}).items() if "input" in k],
         "tool call": lambda o: o["name"] == "execute_tool get_my_application",
         "portal request": lambda o: (o["name"] or "").startswith("POST /api/demo/cases"),
         "rules engine": lambda o: o["name"] == "rules.validate",

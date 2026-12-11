@@ -158,7 +158,7 @@ jobs:
           /tmp/agent-venv/bin/pip install -q -r agent/requirements.txt opentelemetry-sdk==1.46.1
           /tmp/agent-venv/bin/python tests/test_agent_tracing.py
       - name: Read the traces back from Langfuse
-        run: python observability/check_langfuse.py http://localhost:3000 pk-lf-ci-throwaway sk-lf-ci-throwaway
+        run: python observability/check_langfuse.py http://localhost:3000 pk-lf-ci-throwaway sk-lf-ci-throwaway onboard-desk
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: langfuse-check, path: langfuse-check.json, if-no-files-found: ignore }
