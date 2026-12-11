@@ -23,7 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr fonts-dejavu-core >/dev/null
-      - run: pip install -q pillow==12.0.0 pytesseract==0.3.13 "boto3>=1.40.30"
+      - run: pip install -q pillow==12.0.0 pytesseract==0.3.13 "boto3>=1.40.30" pydantic==2.12.4
+      - name: Structured outputs (Pydantic) accept every live-run value and reject malformed ones
+        run: python tests/test_schemas.py
       - name: Rules agree with the synthetic packs (perfect reader)
         run: python tests/test_rules_on_synthetic.py
       - name: Grounding check on real OCR output
@@ -49,7 +51,11 @@ jobs:
           pip install -q -r portal/api/requirements.txt pytest==8.4.2 httpx==0.28.1
           python -m pytest portal/tests -q
       - name: Assistant tracing (real Strands loop, scripted model; spans, tokens, tool call, no personal data)
-        run: pip install -q -r agent/requirements.txt opentelemetry-sdk==1.46.1 && python tests/test_agent_tracing.py
+        # its own environment: the assistant and the portal are separate services with different dependencies
+        run: |
+          python -m venv /tmp/agent-venv
+          /tmp/agent-venv/bin/pip install -q -r agent/requirements.txt opentelemetry-sdk==1.46.1
+          /tmp/agent-venv/bin/python tests/test_agent_tracing.py
       - name: Web app (type check, build, tests)
         working-directory: portal/web
         run: npm ci --no-audit --no-fund && npm run build && npm test
@@ -146,9 +152,11 @@ jobs:
       - name: Send traces from the portal and the assistant
         run: |
           (cd validator && go build -o ../portal/api/bin/validator .)
-          pip install -q -r portal/api/requirements.txt -r agent/requirements.txt pytest==8.4.2 httpx==0.28.1 opentelemetry-sdk==1.46.1
+          pip install -q -r portal/api/requirements.txt pytest==8.4.2 httpx==0.28.1
           python -m pytest portal/tests/test_portal_tracing.py -q -s
-          python tests/test_agent_tracing.py
+          python -m venv /tmp/agent-venv
+          /tmp/agent-venv/bin/pip install -q -r agent/requirements.txt opentelemetry-sdk==1.46.1
+          /tmp/agent-venv/bin/python tests/test_agent_tracing.py
       - name: Read the traces back from Langfuse
         run: python observability/check_langfuse.py http://localhost:3000 pk-lf-ci-throwaway sk-lf-ci-throwaway
       - uses: actions/upload-artifact@v4

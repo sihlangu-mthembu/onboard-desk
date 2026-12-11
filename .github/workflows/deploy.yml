@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr fonts-dejavu-core >/dev/null
-      - run: pip install -q pillow==12.0.0 pytesseract==0.3.13 "boto3>=1.40.30"
+      - run: pip install -q pillow==12.0.0 pytesseract==0.3.13 "boto3>=1.40.30" pydantic==2.12.4
       - name: Rules agree with the synthetic packs (perfect reader)
         run: python tests/test_rules_on_synthetic.py
       - name: Grounding check on real OCR output

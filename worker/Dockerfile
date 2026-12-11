@@ -3,6 +3,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr &
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY extract.py .
+COPY extract.py schemas.py ./
 USER 1000
 ENTRYPOINT ["python", "extract.py"]
