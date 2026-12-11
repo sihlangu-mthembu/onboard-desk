@@ -16,7 +16,7 @@ CFG = Config(connect_timeout=5, read_timeout=20, retries={"max_attempts": 1})
 
 # 1x1 white PNG for a Textract read (costs one page)
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC")
-REGIONS = ["eu-north-1", "eu-central-1", "eu-west-1", "eu-west-2", "us-east-1"]
+REGIONS = ["eu-north-1"]
 CALLS = {
     "textract": lambda c: c.detect_document_text(Document={"Bytes": PNG}),
     "bedrock-agentcore-control": lambda c: c.list_agent_runtimes(maxResults=1),
@@ -28,6 +28,10 @@ CALLS = {
     "s3": lambda c: c.list_buckets(MaxBuckets=1),
     "cloudwatch": lambda c: c.list_dashboards(),
     "dynamodb": lambda c: c.list_tables(Limit=1),
+    "translate": lambda c: c.translate_text(Text="Your application is on hold.", SourceLanguageCode="en", TargetLanguageCode="af"),
+    "polly": lambda c: c.describe_voices(),
+    "rekognition": lambda c: c.detect_text(Image={"Bytes": PNG}),
+    "transcribe": lambda c: c.list_transcription_jobs(MaxResults=1),
     "comprehend": lambda c: c.detect_pii_entities(Text="Call 0821234567", LanguageCode="en"),
 }
 
