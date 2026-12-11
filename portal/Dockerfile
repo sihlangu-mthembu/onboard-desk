@@ -17,7 +17,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORTAL_MODE=demo
 WORKDIR /app
 COPY portal/api/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-COPY portal/api/app.py ./
+COPY portal/api/app.py portal/api/telemetry.py ./
 COPY --from=rules /validator ./bin/validator
 COPY tests/fixtures/extractions_r12102336.json ./data/samples.json
 COPY agent/explain.json ./data/explain.json
