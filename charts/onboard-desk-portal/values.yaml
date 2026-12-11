@@ -1,0 +1,44 @@
+image:
+  repository: onboard-desk-portal
+  tag: dev
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+# demo: sample packs only, no cloud calls. live: uploads go to S3 + Step Functions (needs the AWS settings below).
+mode: demo
+
+# HMAC key for case tokens. Leave empty to have the chart generate one (kept across upgrades);
+# or set existingSecret to a Secret you manage (key: portal-secret).
+secret: ""
+existingSecret: ""
+
+aws:
+  region: eu-north-1
+  casesBucket: ""
+  casesTable: ""
+  stateMachineArn: ""
+  assistantFunction: onboard-desk-assistant
+  # On EKS, the pod gets AWS credentials through IAM Roles for Service Accounts (no keys in the cluster).
+  roleArn: ""
+
+serviceAccount:
+  create: true
+  name: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests: { cpu: 100m, memory: 160Mi }
+  limits: { memory: 320Mi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  minAvailable: 1

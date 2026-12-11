@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "portal.fullname" . }}
+  labels: {{- include "portal.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ .Values.replicaCount }}
+  {{- end }}
+  selector:
+    matchLabels: {{- include "portal.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "portal.selector" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ include "portal.serviceAccount" . }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: portal
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - { name: http, containerPort: 8000 }
+          env:
+            - { name: PORTAL_MODE, value: {{ .Values.mode | quote }} }
+            - name: PORTAL_SECRET
+              valueFrom:
+                secretKeyRef: { name: {{ include "portal.secretName" . }}, key: portal-secret }
+            {{- if eq .Values.mode "live" }}
+            - { name: AWS_REGION, value: {{ .Values.aws.region | quote }} }
+            - { name: CASES_BUCKET, value: {{ required "aws.casesBucket is required in live mode" .Values.aws.casesBucket | quote }} }
+            - { name: CASES_TABLE, value: {{ required "aws.casesTable is required in live mode" .Values.aws.casesTable | quote }} }
+            - { name: STATE_MACHINE_ARN, value: {{ required "aws.stateMachineArn is required in live mode" .Values.aws.stateMachineArn | quote }} }
+            - { name: ASSISTANT_FUNCTION, value: {{ .Values.aws.assistantFunction | quote }} }
+            {{- end }}
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

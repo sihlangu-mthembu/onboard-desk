@@ -1,0 +1,116 @@
+name: ci
+# Runs on every push and pull request. Needs no cloud account: everything here runs inside GitHub's runner.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  rules-and-evaluation-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - name: Go validator (format, vet, unit tests)
+        working-directory: validator
+        run: test -z "$(gofmt -l .)" && go vet ./... && go test -v ./...
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr fonts-dejavu-core >/dev/null
+      - run: pip install -q pillow==12.0.0 pytesseract==0.3.13 "boto3>=1.40.30"
+      - name: Rules agree with the synthetic packs (perfect reader)
+        run: python tests/test_rules_on_synthetic.py
+      - name: Grounding check on real OCR output
+        run: python tests/test_grounding.py
+      - name: Evaluation gate - replay the 60 saved extractions through today's rules
+        # Fails if a rule change would approve a defective pack, refer one for the wrong reason,
+        # or drop clean straight-through below 90%.
+        run: python tests/test_replay_eval.py
+
+  portal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: portal/web/package-lock.json }
+      - name: API tests (tokens, rate limits, upload checks, decisions, streaming)
+        run: |
+          (cd validator && go build -o ../portal/api/bin/validator .)
+          pip install -q -r portal/api/requirements.txt pytest==8.4.2 httpx==0.28.1
+          python -m pytest portal/tests -q
+      - name: Web app (type check, build, tests)
+        working-directory: portal/web
+        run: npm ci --no-audit --no-fund && npm run build && npm test
+
+  helm-on-kind:
+    needs: portal
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+        with: { version: v3.19.0 }
+      - name: Lint and render the chart (demo and live values)
+        run: |
+          helm lint charts/onboard-desk-portal
+          helm template t charts/onboard-desk-portal > /dev/null
+          helm template t charts/onboard-desk-portal --set mode=live --set aws.casesBucket=b --set aws.casesTable=t \
+            --set aws.stateMachineArn=arn:aws:states:eu-north-1:000000000000:stateMachine:x \
+            --set aws.roleArn=arn:aws:iam::000000000000:role/portal | grep -q "eks.amazonaws.com/role-arn"
+          # live mode without its settings must refuse to render
+          if helm template t charts/onboard-desk-portal --set mode=live >/dev/null 2>&1; then exit 1; fi
+      - name: Build the portal image
+        run: docker build -f portal/Dockerfile -t onboard-desk-portal:ci .
+      - uses: helm/kind-action@v1
+        with: { cluster_name: portal }
+      - name: Install on kind and run the chart's test
+        run: |
+          kind load docker-image onboard-desk-portal:ci --name portal
+          helm install portal charts/onboard-desk-portal --set image.tag=ci --set autoscaling.enabled=false \
+            --set replicaCount=2 --wait --timeout 3m
+          kubectl get pods -o wide
+          helm test portal --logs
+      - name: A case started on one replica can be read on the other (stateless demo cases, shared token key)
+        run: |
+          pods=($(kubectl get pods -l app.kubernetes.io/instance=portal -o jsonpath='{.items[*].metadata.name}'))
+          kubectl port-forward "pod/${pods[0]}" 8081:8000 >/dev/null 2>&1 &
+          kubectl port-forward "pod/${pods[1]}" 8082:8000 >/dev/null 2>&1 &
+          sleep 3
+          python3 - <<'PY'
+          import json, time, urllib.request
+          a, b = "http://localhost:8081", "http://localhost:8082"
+          s = json.load(urllib.request.urlopen(a + "/api/samples"))["samples"]
+          clean = next(x["sample"] for x in s if x["label"] == "clean pack")
+          req = urllib.request.Request(a + "/api/demo/cases", data=json.dumps({"sample": clean}).encode(),
+                                       headers={"Content-Type": "application/json"})
+          c = json.load(urllib.request.urlopen(req))
+          time.sleep(6)
+          r = urllib.request.Request(f"{b}/api/cases/{c['case_id']}", headers={"Authorization": "Bearer " + c["token"]})
+          assert json.load(urllib.request.urlopen(r))["decision"] == "approve"
+          print("case created on pod 1 was read and decided on pod 2")
+          PY
+      - if: failure()
+        run: kubectl describe pods; kubectl logs -l app.kubernetes.io/instance=portal --tail=100
+
+  agentcore-runtime-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: AgentCore Runtime package (linux/arm64) serves the Runtime contract
+        run: |
+          docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null
+          docker buildx build --platform linux/arm64 --load -t assistant-runtime -f agent/runtime/Dockerfile agent
+          docker run -d --platform linux/arm64 -p 8080:8080 --name rt assistant-runtime
+          for i in $(seq 1 60); do curl -sf localhost:8080/ping && break; sleep 2; done; echo
+          curl -sf localhost:8080/ping | grep -q Healthy
+          curl -sf -X POST localhost:8080/invocations -H 'Content-Type: application/json' -d '{"message": "hello"}' \
+            | grep -q "case_id and message are required"

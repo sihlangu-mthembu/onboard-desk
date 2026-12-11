@@ -1,9 +1,10 @@
 name: deploy
 # Test, then deploy with Terraform through GitHub OIDC (no stored AWS keys), then run the end-to-end evaluation.
 on:
+  # Manual while the AWS account is under review; push-to-deploy comes back with aws/deploy-trigger.
   push:
     branches: [main]
-    paths: ["infra/**", "validator/**", "worker/**", "agent/**", "eval/**", "synth/**", "tests/**", ".github/workflows/deploy.yml"]
+    paths: ["aws/deploy-trigger"]
   workflow_dispatch:
 permissions:
   id-token: write
@@ -32,6 +33,8 @@ jobs:
         run: python tests/test_rules_on_synthetic.py
       - name: Grounding check on real OCR output
         run: python tests/test_grounding.py
+      - name: Evaluation gate - replay saved extractions through today's rules
+        run: python tests/test_replay_eval.py
       - name: AgentCore Runtime package (linux/arm64) serves the Runtime contract
         run: |
           docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null

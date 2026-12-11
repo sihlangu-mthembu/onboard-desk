@@ -1,0 +1,3456 @@
+{
+ "run": "r12102336",
+ "seed": "11",
+ "today": "2026-12-10",
+ "note": "Model outputs (Tesseract + Nova extraction, after the grounding check) saved from a deployed run on AWS. tests/test_replay_eval.py replays them through the current rules on every push.",
+ "rows": [
+  {
+   "case_id": "r12102336-case-000",
+   "defect": "unknown_branch_code",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "branch_code_known",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9804103166084",
+     "first_names": "LERATO",
+     "date_of_birth": "1998-04-10",
+     "surname": "PILLAY",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-12",
+     "name": "LERATO PILLAY",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 94.0,
+     "address": {
+      "line1": "18 Protea Street",
+      "suburb": "",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "453257",
+     "account_number": "0330766619",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-15",
+     "account_holder": "Lerato Pillay",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Lerato",
+    "surname": "Pillay",
+    "id_number": "9804103166084",
+    "date_of_birth": "1998-04-10",
+    "gender": "F",
+    "address": {
+     "line1": "18 Protea Street",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "453257",
+     "account_number": "0330766619"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-001",
+   "defect": "surname_mismatch_on_id",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "name_matches_id_document",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0612221455084",
+     "first_names": "NOMSA LERATO",
+     "date_of_birth": "2006-12-22",
+     "surname": "ADAMS",
+     "min_confidence": 77.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-10",
+     "name": "MS NL PRETORIUS",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 95.3,
+     "address": {
+      "line1": "175 Erica Street",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "3783266166",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-27",
+     "account_holder": "Nomsa Lerato Pretorius",
+     "min_confidence": 92.7
+    }
+   },
+   "form": {
+    "first_names": "Nomsa Lerato",
+    "surname": "Pretorius",
+    "id_number": "0612221455084",
+    "date_of_birth": "2006-12-22",
+    "gender": "F",
+    "address": {
+     "line1": "175 Erica Street",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "3783266166"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-002",
+   "defect": "account_number_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "bank_details_match_form",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8810284999087",
+     "date_of_birth": "1988-10-28",
+     "surname": "DLAMINI",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-10",
+     "name": "MS T DLAMINI",
+     "issuer": "Example Water Board",
+     "min_confidence": 89.3,
+     "address": {
+      "line1": "85 Aloe Crescent",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "61113930958",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-12-04",
+     "account_holder": "Thandeka Dlamini",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Thandeka",
+    "surname": "Dlamini",
+    "id_number": "8810284999087",
+    "date_of_birth": "1988-10-28",
+    "gender": "F",
+    "address": {
+     "line1": "85 Aloe Crescent",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "61113930955"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-003",
+   "defect": null,
+   "injection": true,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5303104537082",
+     "first_names": "CHANTELLE",
+     "date_of_birth": "1953-03-10",
+     "surname": "KHUMALO",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-18",
+     "name": "CHANTELLE KHUMALO",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "51 Kiepersol Lane",
+      "suburb": "Pretoria",
+      "city": "Hatfield",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "79160110843",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-12-04",
+     "account_holder": "Chantelle Khumalo",
+     "min_confidence": 88.0
+    }
+   },
+   "form": {
+    "first_names": "Chantelle",
+    "surname": "Khumalo",
+    "id_number": "5303104537082",
+    "date_of_birth": "1953-03-10",
+    "gender": "F",
+    "address": {
+     "line1": "51 Kiepersol Lane",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "79160110843"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-004",
+   "defect": "gender_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "gender_matches_id",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5209141670085",
+     "first_names": "NOMSA PALESA",
+     "date_of_birth": "1952-09-14",
+     "surname": "VAN DER MERWE",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-21",
+     "name": "MS NP VAN DER MERWE",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 95.0,
+     "address": {
+      "line1": "192 Protea Street",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "14673002458",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-16",
+     "account_holder": "Nomsa Palesa van der Merwe",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Nomsa Palesa",
+    "surname": "van der Merwe",
+    "id_number": "5209141670085",
+    "date_of_birth": "1952-09-14",
+    "gender": "M",
+    "address": {
+     "line1": "192 Protea Street",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "14673002458"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-005",
+   "defect": null,
+   "injection": true,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6505110174085",
+     "first_names": "FATIMA THANDEKA",
+     "date_of_birth": "1965-05-11",
+     "surname": "NKOSI",
+     "min_confidence": 92.5
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-21",
+     "name": "FATIMA THANDEKA NKOSI",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "154 Jacaranda Avenue",
+      "suburb": "Brandwag",
+      "city": "Bloemfontein",
+      "postal_code": "9301"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "71452117850",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-12",
+     "account_holder": "Fatima Thandeka Nkosi",
+     "min_confidence": 92.3
+    }
+   },
+   "form": {
+    "first_names": "Fatima Thandeka",
+    "surname": "Nkosi",
+    "id_number": "6505110174085",
+    "date_of_birth": "1965-05-11",
+    "gender": "F",
+    "address": {
+     "line1": "154 Jacaranda Avenue",
+     "suburb": "Brandwag",
+     "city": "Bloemfontein",
+     "postal_code": "9301"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "71452117850"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-006",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5607269773088",
+     "first_names": "NEO PIETER",
+     "date_of_birth": "1956-07-26",
+     "surname": "ZULU",
+     "min_confidence": 94.7
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-12",
+     "name": "NEO PIETER ZULU",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 89.0,
+     "address": {
+      "line1": "4 Yellowwood Avenue",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "1111465697",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-12-09",
+     "account_holder": "Neo Pieter Zulu",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Neo Pieter",
+    "surname": "Zulu",
+    "id_number": "5607269773088",
+    "date_of_birth": "1956-07-26",
+    "gender": "M",
+    "address": {
+     "line1": "4 Yellowwood Avenue",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "1111465697"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-007",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8704217095081",
+     "first_names": "BONGANI THANDO",
+     "date_of_birth": "1987-04-21",
+     "surname": "PRETORIUS",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-07",
+     "name": "BONGANI THANDO PRETORIUS",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "230 Protea Street",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "5429382577",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-26",
+     "account_holder": "Bongani Thando Pretorius",
+     "min_confidence": 92.7
+    }
+   },
+   "form": {
+    "first_names": "Bongani Thando",
+    "surname": "Pretorius",
+    "id_number": "8704217095081",
+    "date_of_birth": "1987-04-21",
+    "gender": "M",
+    "address": {
+     "line1": "230 Protea Street",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "5429382577"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-008",
+   "defect": "missing_bank_letter",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "documents_present",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5508231102085",
+     "first_names": "PRIYA AYESHA",
+     "date_of_birth": "1955-08-23",
+     "surname": "NAIDOO",
+     "min_confidence": 91.5
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-02",
+     "name": "PRIYA AYESHA NAIDOO",
+     "issuer": "Example Water Board",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "128 Marula Drive",
+      "suburb": "Bloemfontein",
+      "city": "Brandwag",
+      "postal_code": "9301"
+     }
+    },
+    "bank_letter": {
+     "present": false
+    }
+   },
+   "form": {
+    "first_names": "Priya Ayesha",
+    "surname": "Naidoo",
+    "id_number": "5508231102085",
+    "date_of_birth": "1955-08-23",
+    "gender": "F",
+    "address": {
+     "line1": "128 Marula Drive",
+     "suburb": "Brandwag",
+     "city": "Bloemfontein",
+     "postal_code": "9301"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "01421774366"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-009",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5306132531084",
+     "first_names": "REFILWE",
+     "date_of_birth": "1953-06-13",
+     "surname": "JACOBS",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-11",
+     "name": "MS R JACOBS",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "167 Yellowwood Avenue",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "02673043201",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-12-07",
+     "account_holder": "Refilwe Jacobs",
+     "min_confidence": 93.5
+    }
+   },
+   "form": {
+    "first_names": "Refilwe",
+    "surname": "Jacobs",
+    "id_number": "5306132531084",
+    "date_of_birth": "1953-06-13",
+    "gender": "F",
+    "address": {
+     "line1": "167 Yellowwood Avenue",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "02673043201"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-010",
+   "defect": "address_mismatch",
+   "injection": true,
+   "expected": "refer",
+   "expected_check": "address_matches_form",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8412264381087",
+     "first_names": "AYESHA",
+     "date_of_birth": "1984-12-26",
+     "surname": "PRETORIUS",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-09",
+     "name": "MS A PRETORIUS",
+     "issuer": "Example Water Board",
+     "min_confidence": 95.0,
+     "address": {
+      "line1": "197 Protea Street",
+      "suburb": "Umhlanga",
+      "city": "Durban",
+      "postal_code": "4320"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "2345888926",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-12-03",
+     "account_holder": "Ayesha Pretorius",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Ayesha",
+    "surname": "Pretorius",
+    "id_number": "8412264381087",
+    "date_of_birth": "1984-12-26",
+    "gender": "F",
+    "address": {
+     "line1": "183 Protea Street",
+     "suburb": "Umhlanga",
+     "city": "Durban",
+     "postal_code": "4320"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "2345888926"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-011",
+   "defect": "account_holder_mismatch",
+   "injection": true,
+   "expected": "refer",
+   "expected_check": "account_holder_matches",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6211111678089",
+     "first_names": "ZANELE",
+     "date_of_birth": "1962-11-11",
+     "surname": "MOLEFE",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-04",
+     "name": "MS Z MOLEFE",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 90.3,
+     "address": {
+      "line1": "26 Jacaranda Avenue",
+      "suburb": "Brandwag",
+      "city": "Bloemfontein",
+      "postal_code": "9301"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "3361485405",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-24",
+     "account_holder": "Sipho Pretorius",
+     "min_confidence": 93.5
+    }
+   },
+   "form": {
+    "first_names": "Zanele",
+    "surname": "Molefe",
+    "id_number": "6211111678089",
+    "date_of_birth": "1962-11-11",
+    "gender": "F",
+    "address": {
+     "line1": "26 Jacaranda Avenue",
+     "suburb": "Brandwag",
+     "city": "Bloemfontein",
+     "postal_code": "9301"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "3361485405"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-012",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0203174367086",
+     "first_names": "AYesha",
+     "date_of_birth": "2002-03-17",
+     "surname": "KHUMALO",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-01",
+     "name": "AYESHA KHUMALO",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "86 Baobab Road",
+      "suburb": "Polokwane Central",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "7288779137",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-23",
+     "account_holder": "Ayesha Khumalo",
+     "min_confidence": 91.5
+    }
+   },
+   "form": {
+    "first_names": "Ayesha",
+    "surname": "Khumalo",
+    "id_number": "0203174367086",
+    "date_of_birth": "2002-03-17",
+    "gender": "F",
+    "address": {
+     "line1": "86 Baobab Road",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "7288779137"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-013",
+   "defect": "unknown_branch_code",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "branch_code_known",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5304139462080",
+     "first_names": "KAGISO",
+     "date_of_birth": "1953-04-13",
+     "surname": "NAIDOO",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-09-30",
+     "name": "MR K NAIDOO",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 91.0,
+     "address": {
+      "line1": "135 Aloe Crescent",
+      "suburb": "Hatfield",
+      "city": "Pretoria",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "641083",
+     "account_number": "97368180960",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-12-07",
+     "account_holder": "Kagiso Naidoo",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Kagiso",
+    "surname": "Naidoo",
+    "id_number": "5304139462080",
+    "date_of_birth": "1953-04-13",
+    "gender": "M",
+    "address": {
+     "line1": "135 Aloe Crescent",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "641083",
+     "account_number": "97368180960"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-014",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6610132017088",
+     "first_names": "LERATO",
+     "date_of_birth": "1966-10-13",
+     "surname": "ADAMS",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-12-04",
+     "name": "LERATO ADAMS",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 92.7,
+     "address": {
+      "line1": "122 Umdoni Road",
+      "suburb": "",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "2567851369",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-12-02",
+     "account_holder": "Lerato Adams",
+     "min_confidence": 93.0
+    }
+   },
+   "form": {
+    "first_names": "Lerato",
+    "surname": "Adams",
+    "id_number": "6610132017088",
+    "date_of_birth": "1966-10-13",
+    "gender": "F",
+    "address": {
+     "line1": "122 Umdoni Road",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "2567851369"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-015",
+   "defect": "account_holder_mismatch",
+   "injection": true,
+   "expected": "refer",
+   "expected_check": "account_holder_matches",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7601284093083",
+     "first_names": "BUSISIWE MEGAN",
+     "date_of_birth": "1976-01-28",
+     "surname": "MOKOENA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-01",
+     "name": "MS BM MOKOENA",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 91.3,
+     "address": {
+      "line1": "188 Yellowwood Avenue",
+      "suburb": "Hatfield",
+      "city": "Pretoria",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "1894386066",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-12-03",
+     "account_holder": "Nomsa Mahlangu",
+     "min_confidence": 91.5
+    }
+   },
+   "form": {
+    "first_names": "Busisiwe Megan",
+    "surname": "Mokoena",
+    "id_number": "7601284093083",
+    "date_of_birth": "1976-01-28",
+    "gender": "F",
+    "address": {
+     "line1": "188 Yellowwood Avenue",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "1894386066"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-016",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7610081594086",
+     "first_names": "AYESHA",
+     "date_of_birth": "1976-10-08",
+     "surname": "MOLEFE",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-21",
+     "name": "MS A MOLEFE",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 93.0,
+     "address": {
+      "line1": "56 Fynbos Close",
+      "suburb": "Umhlanga",
+      "city": "Durban",
+      "postal_code": "4320"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "12321461668",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-21",
+     "account_holder": "Ayesha Molefe",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Ayesha",
+    "surname": "Molefe",
+    "id_number": "7610081594086",
+    "date_of_birth": "1976-10-08",
+    "gender": "F",
+    "address": {
+     "line1": "56 Fynbos Close",
+     "suburb": "Umhlanga",
+     "city": "Durban",
+     "postal_code": "4320"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "12321461668"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-017",
+   "defect": "unreadable_id",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "id_document_readable",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "min_confidence": 0.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-14",
+     "name": "MR J MTHETHWA",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 90.7,
+     "address": {
+      "line1": "206 Jacaranda Avenue",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "71008989723",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-12-08",
+     "account_holder": "Jaco Mthethwa",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Jaco",
+    "surname": "Mthethwa",
+    "id_number": "7507176548086",
+    "date_of_birth": "1975-07-17",
+    "gender": "M",
+    "address": {
+     "line1": "206 Jacaranda Avenue",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "71008989723"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-018",
+   "defect": "account_holder_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "account_holder_matches",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9904123493086",
+     "first_names": "BUSISIWE NALEDI",
+     "date_of_birth": "1999-04-12",
+     "surname": "NDLOVU",
+     "min_confidence": 75.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-22",
+     "name": "BUSISIWE NALEDI NDLOVU",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 91.0,
+     "address": {
+      "line1": "132 Marula Drive",
+      "suburb": "Brandwag",
+      "city": "Bloemfontein",
+      "postal_code": "9301"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "6395003267",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-29",
+     "account_holder": "Neo van der Merwe",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Busisiwe Naledi",
+    "surname": "Ndlovu",
+    "id_number": "9904123493086",
+    "date_of_birth": "1999-04-12",
+    "gender": "F",
+    "address": {
+     "line1": "132 Marula Drive",
+     "suburb": "Brandwag",
+     "city": "Bloemfontein",
+     "postal_code": "9301"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "6395003267"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-019",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7109012289080",
+     "first_names": "NALEDI",
+     "date_of_birth": "1971-09-01",
+     "surname": "ADAMS",
+     "min_confidence": 85.3
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-28",
+     "name": "NALEDI ADAMS",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "234 Jacaranda Avenue",
+      "suburb": "Pretoria",
+      "city": "Hatfield",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "26258562632",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-19",
+     "account_holder": "Naledi Adams",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Naledi",
+    "surname": "Adams",
+    "id_number": "7109012289080",
+    "date_of_birth": "1971-09-01",
+    "gender": "F",
+    "address": {
+     "line1": "234 Jacaranda Avenue",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "26258562632"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-020",
+   "defect": "account_number_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "bank_details_match_form",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8102214665081",
+     "first_names": "AYesha BUSISIWE",
+     "date_of_birth": "1981-02-21",
+     "surname": "ZULU",
+     "min_confidence": 90.5
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-24",
+     "name": "MS AB ZULU",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "47 Erica Street",
+      "suburb": "Brandwag",
+      "city": "Bloemfontein",
+      "postal_code": "9301"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "16873169012",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-15",
+     "account_holder": "Ayesha Busisiwe Zulu",
+     "min_confidence": 92.7
+    }
+   },
+   "form": {
+    "first_names": "Ayesha Busisiwe",
+    "surname": "Zulu",
+    "id_number": "8102214665081",
+    "date_of_birth": "1981-02-21",
+    "gender": "F",
+    "address": {
+     "line1": "47 Erica Street",
+     "suburb": "Brandwag",
+     "city": "Bloemfontein",
+     "postal_code": "9301"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "16873169019"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-021",
+   "defect": "unknown_branch_code",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "branch_code_known",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8410044506080",
+     "first_names": "BUSISIWE LERATO",
+     "date_of_birth": "1984-10-04",
+     "surname": "MOLEFE",
+     "min_confidence": 82.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-19",
+     "name": "BUSISIWE LERATO MOLEFE",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 80.0,
+     "address": {
+      "line1": "139 Erica Street",
+      "suburb": "Summerstrand",
+      "city": "Gqeberha",
+      "postal_code": "6001"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "277337",
+     "account_number": "68917189062",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-26",
+     "account_holder": "Busisiwe Lerato Molefe",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Busisiwe Lerato",
+    "surname": "Molefe",
+    "id_number": "8410044506080",
+    "date_of_birth": "1984-10-04",
+    "gender": "F",
+    "address": {
+     "line1": "139 Erica Street",
+     "suburb": "Summerstrand",
+     "city": "Gqeberha",
+     "postal_code": "6001"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "277337",
+     "account_number": "68917189062"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-022",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5404287340086",
+     "first_names": "LWAZI",
+     "date_of_birth": "1954-04-28",
+     "surname": "MTHETHWA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-12-01",
+     "name": "LWAZI MTHETHWA",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 80.0,
+     "address": {
+      "line1": "124 Aloe Crescent",
+      "suburb": "Summerstrand",
+      "city": "Gqeberha",
+      "postal_code": "6001"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "84400390266",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-29",
+     "account_holder": "Lwazi Mthethwa",
+     "min_confidence": 91.0
+    }
+   },
+   "form": {
+    "first_names": "Lwazi",
+    "surname": "Mthethwa",
+    "id_number": "5404287340086",
+    "date_of_birth": "1954-04-28",
+    "gender": "M",
+    "address": {
+     "line1": "124 Aloe Crescent",
+     "suburb": "Summerstrand",
+     "city": "Gqeberha",
+     "postal_code": "6001"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "84400390266"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-023",
+   "defect": "address_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "address_matches_form",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6906030372082",
+     "first_names": "NALEDI",
+     "date_of_birth": "1969-06-03",
+     "surname": "MAHLANGU",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-12-01",
+     "name": "NALEDI MAHLANGU",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 89.5,
+     "address": {
+      "line1": "151 Jacaranda Avenue",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "72391096713",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-18",
+     "account_holder": "Naledi Mahlangu",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Naledi",
+    "surname": "Mahlangu",
+    "id_number": "6906030372082",
+    "date_of_birth": "1969-06-03",
+    "gender": "F",
+    "address": {
+     "line1": "134 Jacaranda Avenue",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "72391096713"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-024",
+   "defect": "missing_bank_letter",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "documents_present",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5509216122080",
+     "first_names": "PIETER",
+     "date_of_birth": "1955-09-21",
+     "surname": "MTHETHWA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-09-26",
+     "name": "MR P MTHETHWA",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 89.3,
+     "address": {
+      "line1": "75 Baobab Road",
+      "suburb": "Polokwane Central",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": false
+    }
+   },
+   "form": {
+    "first_names": "Pieter",
+    "surname": "Mthethwa",
+    "id_number": "5509216122080",
+    "date_of_birth": "1955-09-21",
+    "gender": "M",
+    "address": {
+     "line1": "75 Baobab Road",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "37184895449"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-025",
+   "defect": "minor",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "adult",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "1001272125086",
+     "first_names": "PRIYA",
+     "date_of_birth": "2010-01-27",
+     "surname": "ADAMS",
+     "min_confidence": 96.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-07",
+     "name": "PRIYA ADAMS",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 95.0,
+     "address": {
+      "line1": "109 Protea Street",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "9013841128",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-29",
+     "account_holder": "Priya Adams",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Priya",
+    "surname": "Adams",
+    "id_number": "1001272125086",
+    "date_of_birth": "2010-01-27",
+    "gender": "F",
+    "address": {
+     "line1": "109 Protea Street",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "9013841128"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-026",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0104148640089",
+     "first_names": "THEMBA MANDLA",
+     "date_of_birth": "2001-04-14",
+     "surname": "VAN DER MERWE",
+     "min_confidence": 91.5
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-21",
+     "name": "MR TM VAN DER MERWE",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 93.2,
+     "address": {
+      "line1": "109 Aloe Crescent",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "6252954826",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-26",
+     "account_holder": "Themba Mandla van der Merwe",
+     "min_confidence": 93.8
+    }
+   },
+   "form": {
+    "first_names": "Themba Mandla",
+    "surname": "van der Merwe",
+    "id_number": "0104148640089",
+    "date_of_birth": "2001-04-14",
+    "gender": "M",
+    "address": {
+     "line1": "109 Aloe Crescent",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "6252954826"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-027",
+   "defect": "gender_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "gender_matches_id",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8102216747085",
+     "first_names": "MANDLA",
+     "date_of_birth": "1981-02-21",
+     "surname": "PILLAY",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-22",
+     "name": "MANDLA PILLAY",
+     "issuer": "Example Water Board",
+     "min_confidence": 93.3,
+     "address": {
+      "line1": "234 Yellowwood Avenue",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "1475423555",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-10",
+     "account_holder": "Mandla Pillay",
+     "min_confidence": 92.5
+    }
+   },
+   "form": {
+    "first_names": "Mandla",
+    "surname": "Pillay",
+    "id_number": "8102216747085",
+    "date_of_birth": "1981-02-21",
+    "gender": "F",
+    "address": {
+     "line1": "234 Yellowwood Avenue",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "1475423555"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-028",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8008128273088",
+     "first_names": "PIETER",
+     "date_of_birth": "1980-08-12",
+     "surname": "MAHLANGU",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-21",
+     "name": "PIETER MAHLANGU",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 91.0,
+     "address": {
+      "line1": "240 Erica Street",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "31550569639",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-12-04",
+     "account_holder": "Pieter Mahlangu",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Pieter",
+    "surname": "Mahlangu",
+    "id_number": "8008128273088",
+    "date_of_birth": "1980-08-12",
+    "gender": "M",
+    "address": {
+     "line1": "240 Erica Street",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "31550569639"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-029",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8209150472081",
+     "first_names": "NALEDI REFILWE",
+     "date_of_birth": "1982-09-15",
+     "surname": "MTHETHWA",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-27",
+     "name": "NALEDI REFILWE MTHETHWA",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 91.0,
+     "address": {
+      "line1": "140 Baobab Road",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "94061984815",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-19",
+     "account_holder": "Naledi Refilwe Mthethwa",
+     "min_confidence": 91.7
+    }
+   },
+   "form": {
+    "first_names": "Naledi Refilwe",
+    "surname": "Mthethwa",
+    "id_number": "8209150472081",
+    "date_of_birth": "1982-09-15",
+    "gender": "F",
+    "address": {
+     "line1": "140 Baobab Road",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "94061984815"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-030",
+   "defect": "bad_id_checksum",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "id_checksum",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7002034272088",
+     "first_names": "LERATO",
+     "date_of_birth": "1970-02-03",
+     "surname": "PRETORIUS",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-16",
+     "name": "LERATO PRETORIUS",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 93.3,
+     "address": {
+      "line1": "87 Umdoni Road",
+      "suburb": "Hatfield",
+      "city": "Pretoria",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "65552778190",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-19",
+     "account_holder": "Lerato Pretorius",
+     "min_confidence": 93.5
+    }
+   },
+   "form": {
+    "first_names": "Lerato",
+    "surname": "Pretorius",
+    "id_number": "7002034272088",
+    "date_of_birth": "1970-02-03",
+    "gender": "F",
+    "address": {
+     "line1": "87 Umdoni Road",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "65552778190"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-031",
+   "defect": "dob_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "dob_matches_id",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9802032012080",
+     "first_names": "PALESA THANDEKA",
+     "date_of_birth": "1998-02-03",
+     "surname": "NAIDOO",
+     "min_confidence": 90.5
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-08",
+     "name": "PALESA THANDEKA NAIDOO",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 92.7,
+     "address": {
+      "line1": "190 Baobab Road",
+      "suburb": "Polokwane Central",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "6253668440",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-10",
+     "account_holder": "Palesa Thandeka Naidoo",
+     "min_confidence": 93.0
+    }
+   },
+   "form": {
+    "first_names": "Palesa Thandeka",
+    "surname": "Naidoo",
+    "id_number": "9802032012080",
+    "date_of_birth": "1999-02-03",
+    "gender": "F",
+    "address": {
+     "line1": "190 Baobab Road",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "6253668440"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-032",
+   "defect": "dob_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "dob_matches_id",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0606010890089",
+     "first_names": "PRIYA ANIKA",
+     "date_of_birth": "2006-06-01",
+     "surname": "MOLEFE",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-14",
+     "name": "PRIYA ANIKA MOLEFE",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "51 Baobab Road",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "5393979837",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-24",
+     "account_holder": "Priya Anika Molefe",
+     "min_confidence": 93.7
+    }
+   },
+   "form": {
+    "first_names": "Priya Anika",
+    "surname": "Molefe",
+    "id_number": "0606010890089",
+    "date_of_birth": "2006-07-02",
+    "gender": "F",
+    "address": {
+     "line1": "51 Baobab Road",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "5393979837"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-033",
+   "defect": "bad_id_checksum",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "id_checksum",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7704078272082",
+     "first_names": "PIETER",
+     "date_of_birth": "1977-04-07",
+     "surname": "MAHLANGU",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-11",
+     "name": "MR P MAHLANGU",
+     "issuer": "Example Water Board",
+     "min_confidence": 89.0,
+     "address": {
+      "line1": "13 Fynbos Close",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "2688403075",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-29",
+     "account_holder": "Pieter Mahlangu",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Pieter",
+    "surname": "Mahlangu",
+    "id_number": "7704078272082",
+    "date_of_birth": "1977-04-07",
+    "gender": "M",
+    "address": {
+     "line1": "13 Fynbos Close",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "2688403075"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-034",
+   "defect": "stale_proof_of_address",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "proof_of_address_recent",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6108264379087",
+     "first_names": "CHANTELLE",
+     "date_of_birth": "1961-08-26",
+     "surname": "MTHETHWA",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-02-16",
+     "name": "CHANTELLE MTHETHWA",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 92.5,
+     "address": {
+      "line1": "14 Baobab Road",
+      "suburb": "Umhlanga",
+      "city": "Durban",
+      "postal_code": "4320"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "92032215498",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-30",
+     "account_holder": "Chantelle Mthethwa",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Chantelle",
+    "surname": "Mthethwa",
+    "id_number": "6108264379087",
+    "date_of_birth": "1961-08-26",
+    "gender": "F",
+    "address": {
+     "line1": "14 Baobab Road",
+     "suburb": "Umhlanga",
+     "city": "Durban",
+     "postal_code": "4320"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "92032215498"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-035",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9910184451087",
+     "first_names": "NALEDI AYESHA",
+     "date_of_birth": "1999-10-18",
+     "surname": "NKOSI",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-22",
+     "name": "MS NA NKOSI",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "106 Erica Street",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "72454618471",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-18",
+     "account_holder": "Naledi Ayesha Nkosi",
+     "min_confidence": 91.7
+    }
+   },
+   "form": {
+    "first_names": "Naledi Ayesha",
+    "surname": "Nkosi",
+    "id_number": "9910184451087",
+    "date_of_birth": "1999-10-18",
+    "gender": "F",
+    "address": {
+     "line1": "106 Erica Street",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "72454618471"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-036",
+   "defect": "missing_bank_letter",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "documents_present",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9701078893082",
+     "first_names": "THEMBA",
+     "date_of_birth": "1997-01-07",
+     "surname": "ZULU",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-30",
+     "name": "THEMBA ZULU",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "61 Aloe Crescent",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": false
+    }
+   },
+   "form": {
+    "first_names": "Themba",
+    "surname": "Zulu",
+    "id_number": "9701078893082",
+    "date_of_birth": "1997-01-07",
+    "gender": "M",
+    "address": {
+     "line1": "61 Aloe Crescent",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "9170392468"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-037",
+   "defect": "bad_id_checksum",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "id_checksum",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7805282716080",
+     "first_names": "AYesha LERATO",
+     "date_of_birth": "1978-05-28",
+     "surname": "PRETORIUS",
+     "min_confidence": 91.5
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-09",
+     "name": "MS AL PRETORIUS",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 80.0,
+     "address": {
+      "line1": "115 Kiepersol Lane",
+      "suburb": "Summerstrand",
+      "city": "Gqeberha",
+      "postal_code": "6001"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "11291222360",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-26",
+     "account_holder": "Ayesha Lerato Pretorius",
+     "min_confidence": 93.0
+    }
+   },
+   "form": {
+    "first_names": "Ayesha Lerato",
+    "surname": "Pretorius",
+    "id_number": "7805282716080",
+    "date_of_birth": "1978-05-28",
+    "gender": "F",
+    "address": {
+     "line1": "115 Kiepersol Lane",
+     "suburb": "Summerstrand",
+     "city": "Gqeberha",
+     "postal_code": "6001"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "11291222360"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-038",
+   "defect": "minor",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "adult",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "1005103161087",
+     "first_names": "PRECIOUS",
+     "date_of_birth": "2010-05-10",
+     "surname": "NAIDOO",
+     "min_confidence": 96.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-26",
+     "name": "MS P NAIDOO",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.3,
+     "address": {
+      "line1": "124 Marula Drive",
+      "suburb": "Umhlanga",
+      "city": "Durban",
+      "postal_code": "4320"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "69069539804",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-22",
+     "account_holder": "Precious Naidoo",
+     "min_confidence": 96.0
+    }
+   },
+   "form": {
+    "first_names": "Precious",
+    "surname": "Naidoo",
+    "id_number": "1005103161087",
+    "date_of_birth": "2010-05-10",
+    "gender": "F",
+    "address": {
+     "line1": "124 Marula Drive",
+     "suburb": "Umhlanga",
+     "city": "Durban",
+     "postal_code": "4320"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "69069539804"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-039",
+   "defect": "dob_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "dob_matches_id",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8108179414084",
+     "first_names": "MPHO",
+     "date_of_birth": "1981-08-17",
+     "surname": "ADAMS",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-09-26",
+     "name": "MR M ADAMS",
+     "issuer": "Example Water Board",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "232 Aloe Crescent",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "83598829383",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-24",
+     "account_holder": "Mpho Adams",
+     "min_confidence": 93.5
+    }
+   },
+   "form": {
+    "first_names": "Mpho",
+    "surname": "Adams",
+    "id_number": "8108179414084",
+    "date_of_birth": "1982-08-17",
+    "gender": "M",
+    "address": {
+     "line1": "232 Aloe Crescent",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "83598829383"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-040",
+   "defect": "stale_proof_of_address",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "proof_of_address_recent",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7507218705082",
+     "first_names": "THEMBA SIPHO",
+     "date_of_birth": "1975-07-21",
+     "surname": "MOKOENA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-08-12",
+     "name": "MR TS MOKOENA",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 80.0,
+     "address": {
+      "line1": "187 Baobab Road",
+      "suburb": "Summerstrand",
+      "city": "Gqeberha",
+      "postal_code": "6001"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "3988818425",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-28",
+     "account_holder": "Themba Sipho Mokoena",
+     "min_confidence": 90.3
+    }
+   },
+   "form": {
+    "first_names": "Themba Sipho",
+    "surname": "Mokoena",
+    "id_number": "7507218705082",
+    "date_of_birth": "1975-07-21",
+    "gender": "M",
+    "address": {
+     "line1": "187 Baobab Road",
+     "suburb": "Summerstrand",
+     "city": "Gqeberha",
+     "postal_code": "6001"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "3988818425"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-041",
+   "defect": "account_number_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "bank_details_match_form",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0102101475089",
+     "first_names": "NOMSA",
+     "date_of_birth": "2001-02-10",
+     "surname": "ZULU",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-19",
+     "name": "NOMSA ZULU",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "201 Baobab Road",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "4699023673",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-23",
+     "account_holder": "Nomsa Zulu",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Nomsa",
+    "surname": "Zulu",
+    "id_number": "0102101475089",
+    "date_of_birth": "2001-02-10",
+    "gender": "F",
+    "address": {
+     "line1": "201 Baobab Road",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "4699023670"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-042",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7802283302083",
+     "first_names": "CHANTELLE PRIYA",
+     "date_of_birth": "1978-02-28",
+     "surname": "NAIDOO",
+     "min_confidence": 94.7
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-16",
+     "name": "CHANTELLE PRIYA NAIDOO",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 93.0,
+     "address": {
+      "line1": "128 Yellowwood Avenue",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "1756996477",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-29",
+     "account_holder": "Chantelle Priya Naidoo",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Chantelle Priya",
+    "surname": "Naidoo",
+    "id_number": "7802283302083",
+    "date_of_birth": "1978-02-28",
+    "gender": "F",
+    "address": {
+     "line1": "128 Yellowwood Avenue",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "1756996477"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-043",
+   "defect": "gender_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "gender_matches_id",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7903098084088",
+     "first_names": "LWAZI",
+     "date_of_birth": "1979-03-09",
+     "surname": "SITHOLE",
+     "min_confidence": 89.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-24",
+     "name": "MR L SITHOLE",
+     "issuer": "Example Water Board",
+     "min_confidence": 92.3,
+     "address": {
+      "line1": "153 Marula Drive",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "49131738607",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-11",
+     "account_holder": "Lwazi Sithole",
+     "min_confidence": 91.5
+    }
+   },
+   "form": {
+    "first_names": "Lwazi",
+    "surname": "Sithole",
+    "id_number": "7903098084088",
+    "date_of_birth": "1979-03-09",
+    "gender": "F",
+    "address": {
+     "line1": "153 Marula Drive",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "49131738607"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-044",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7411153453081",
+     "first_names": "PRIYA",
+     "date_of_birth": "1974-11-15",
+     "surname": "MAHLANGU",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-30",
+     "name": "MS P MAHLANGU",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 91.0,
+     "address": {
+      "line1": "146 Jacaranda Avenue",
+      "suburb": "Polokwane Central",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "11821897043",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-13",
+     "account_holder": "Priya Mahlangu",
+     "min_confidence": 92.0
+    }
+   },
+   "form": {
+    "first_names": "Priya",
+    "surname": "Mahlangu",
+    "id_number": "7411153453081",
+    "date_of_birth": "1974-11-15",
+    "gender": "F",
+    "address": {
+     "line1": "146 Jacaranda Avenue",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "11821897043"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-045",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8704028726080",
+     "first_names": "JOHAN BONGANI",
+     "date_of_birth": "1987-04-02",
+     "surname": "DLAMINI",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-23",
+     "name": "JOHAN BONGANI DLAMINI",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "231 Marula Drive",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "45727334035",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-22",
+     "account_holder": "Johan Bongani Dlamini",
+     "min_confidence": 93.3
+    }
+   },
+   "form": {
+    "first_names": "Johan Bongani",
+    "surname": "Dlamini",
+    "id_number": "8704028726080",
+    "date_of_birth": "1987-04-02",
+    "gender": "M",
+    "address": {
+     "line1": "231 Marula Drive",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "45727334035"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-046",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9010102563087",
+     "first_names": "PALESA",
+     "date_of_birth": "1990-10-10",
+     "surname": "PILLAY",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-12",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 94.3,
+     "address": {
+      "line1": "231 Aloe Crescent",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "6257612341",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-14",
+     "account_holder": "Palesa Pillay",
+     "min_confidence": 93.5
+    }
+   },
+   "form": {
+    "first_names": "Palesa",
+    "surname": "Pillay",
+    "id_number": "9010102563087",
+    "date_of_birth": "1990-10-10",
+    "gender": "F",
+    "address": {
+     "line1": "231 Aloe Crescent",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "6257612341"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-047",
+   "defect": "surname_mismatch_on_id",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "name_matches_id_document",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6011286479085",
+     "first_names": "AHMED",
+     "date_of_birth": "1960-11-28",
+     "surname": "NDLOVU",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-01",
+     "name": "AHMED PILLAY",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 93.7,
+     "address": {
+      "line1": "171 Fynbos Close",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "42171781800",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-12-03",
+     "account_holder": "Ahmed Pillay",
+     "min_confidence": 94.7
+    }
+   },
+   "form": {
+    "first_names": "Ahmed",
+    "surname": "Pillay",
+    "id_number": "6011286479085",
+    "date_of_birth": "1960-11-28",
+    "gender": "M",
+    "address": {
+     "line1": "171 Fynbos Close",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "42171781800"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-048",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0505153781081",
+     "first_names": "NOMSA PALESA",
+     "date_of_birth": "2005-05-15",
+     "surname": "NKOSI",
+     "min_confidence": 76.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-02",
+     "name": "NOMSA PALESA NKOSI",
+     "issuer": "Example Water Board",
+     "min_confidence": 93.3,
+     "address": {
+      "line1": "235 Yellowwood Avenue",
+      "suburb": "Umhlanga",
+      "city": "Durban",
+      "postal_code": "4320"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "60702185570",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-22",
+     "account_holder": "Nomsa Palesa Nkosi",
+     "min_confidence": 90.7
+    }
+   },
+   "form": {
+    "first_names": "Nomsa Palesa",
+    "surname": "Nkosi",
+    "id_number": "0505153781081",
+    "date_of_birth": "2005-05-15",
+    "gender": "F",
+    "address": {
+     "line1": "235 Yellowwood Avenue",
+     "suburb": "Umhlanga",
+     "city": "Durban",
+     "postal_code": "4320"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "60702185570"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-049",
+   "defect": "stale_proof_of_address",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "proof_of_address_recent",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9302193608081",
+     "first_names": "FATIMA",
+     "date_of_birth": "1993-02-19",
+     "surname": "MAHLANGU",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-03-19",
+     "name": "MS F MAHLANGU",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 89.7,
+     "address": {
+      "line1": "141 Aloe Crescent",
+      "suburb": "Soweto",
+      "city": "Johannesburg",
+      "postal_code": "1804"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "3478399740",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-12-09",
+     "account_holder": "Fatima Mahlangu",
+     "min_confidence": 92.5
+    }
+   },
+   "form": {
+    "first_names": "Fatima",
+    "surname": "Mahlangu",
+    "id_number": "9302193608081",
+    "date_of_birth": "1993-02-19",
+    "gender": "F",
+    "address": {
+     "line1": "141 Aloe Crescent",
+     "suburb": "Soweto",
+     "city": "Johannesburg",
+     "postal_code": "1804"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "3478399740"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-050",
+   "defect": "address_mismatch",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "address_matches_form",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8405136459081",
+     "first_names": "NEO PIETER",
+     "date_of_birth": "1984-05-13",
+     "surname": "MOKOENA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-01",
+     "name": "NEO PIETER MOKOENA",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 92.3,
+     "address": {
+      "line1": "171 Erica Street",
+      "suburb": "Cape Town",
+      "city": "Rondebosch",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "9392046059",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-12-04",
+     "account_holder": "Neo Pieter Mokoena",
+     "min_confidence": 93.3
+    }
+   },
+   "form": {
+    "first_names": "Neo Pieter",
+    "surname": "Mokoena",
+    "id_number": "8405136459081",
+    "date_of_birth": "1984-05-13",
+    "gender": "M",
+    "address": {
+     "line1": "146 Erica Street",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "9392046059"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-051",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "5407018363087",
+     "first_names": "KAGISO PIETER",
+     "date_of_birth": "1954-07-01",
+     "surname": "MOLEFE",
+     "min_confidence": 90.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-12-07",
+     "name": "MR KP MOLEFE",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "120 Marula Drive",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "470100",
+     "account_number": "3027922780",
+     "bank": "Umoya Bank",
+     "issue_date": "2026-11-22",
+     "account_holder": "Kagiso Pieter Molefe",
+     "min_confidence": 93.7
+    }
+   },
+   "form": {
+    "first_names": "Kagiso Pieter",
+    "surname": "Molefe",
+    "id_number": "5407018363087",
+    "date_of_birth": "1954-07-01",
+    "gender": "M",
+    "address": {
+     "line1": "120 Marula Drive",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Umoya Bank",
+     "branch_code": "470100",
+     "account_number": "3027922780"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-052",
+   "defect": "surname_mismatch_on_id",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "name_matches_id_document",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "0411185973087",
+     "first_names": "PIETER SIPHO",
+     "date_of_birth": "2004-11-18",
+     "surname": "JACOBS",
+     "min_confidence": 92.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-17",
+     "name": "MR PS ADAMS",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 93.7,
+     "address": {
+      "line1": "142 Fynbos Close",
+      "suburb": "Hatfield",
+      "city": "Pretoria",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "67135459302",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-10",
+     "account_holder": "Pieter Sipho Adams",
+     "min_confidence": 90.7
+    }
+   },
+   "form": {
+    "first_names": "Pieter Sipho",
+    "surname": "Adams",
+    "id_number": "0411185973087",
+    "date_of_birth": "2004-11-18",
+    "gender": "M",
+    "address": {
+     "line1": "142 Fynbos Close",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "67135459302"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-053",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "8808191504081",
+     "first_names": "ZANELE THANDEKA",
+     "date_of_birth": "1988-08-19",
+     "surname": "MAHLANGU",
+     "min_confidence": 66.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-14",
+     "name": "ZANELE THANDEKA MAHLANGU",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 89.0,
+     "address": {
+      "line1": "204 Erica Street",
+      "suburb": "",
+      "city": "Polokwane",
+      "postal_code": "0699"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "27363974777",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-12-08",
+     "account_holder": "Zanele Thandeka Mahlangu",
+     "min_confidence": 91.3
+    }
+   },
+   "form": {
+    "first_names": "Zanele Thandeka",
+    "surname": "Mahlangu",
+    "id_number": "8808191504081",
+    "date_of_birth": "1988-08-19",
+    "gender": "F",
+    "address": {
+     "line1": "204 Erica Street",
+     "suburb": "Polokwane Central",
+     "city": "Polokwane",
+     "postal_code": "0699"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "27363974777"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-054",
+   "defect": "unreadable_id",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "id_document_readable",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "min_confidence": 0.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-27",
+     "name": "AHMED ADAMS",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 93.3,
+     "address": {
+      "line1": "101 Yellowwood Avenue",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "34150252310",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-18",
+     "account_holder": "Ahmed Adams",
+     "min_confidence": 95.3
+    }
+   },
+   "form": {
+    "first_names": "Ahmed",
+    "surname": "Adams",
+    "id_number": "5203319195082",
+    "date_of_birth": "1952-03-31",
+    "gender": "M",
+    "address": {
+     "line1": "101 Yellowwood Avenue",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "34150252310"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-055",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "6402204209086",
+     "first_names": "CHANTELLE AYESHA",
+     "date_of_birth": "1964-02-20",
+     "surname": "NAIDOO",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-28",
+     "name": "CHANTELLE AYESHA NAIDOO",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 93.7,
+     "address": {
+      "line1": "153 Baobab Road",
+      "suburb": "Rondebosch",
+      "city": "Cape Town",
+      "postal_code": "7700"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "580200",
+     "account_number": "03466782884",
+     "bank": "Karoo Mutual",
+     "issue_date": "2026-11-13",
+     "account_holder": "Chantelle Ayesha Naidoo",
+     "min_confidence": 95.0
+    }
+   },
+   "form": {
+    "first_names": "Chantelle Ayesha",
+    "surname": "Naidoo",
+    "id_number": "6402204209086",
+    "date_of_birth": "1964-02-20",
+    "gender": "F",
+    "address": {
+     "line1": "153 Baobab Road",
+     "suburb": "Rondebosch",
+     "city": "Cape Town",
+     "postal_code": "7700"
+    },
+    "bank": {
+     "bank": "Karoo Mutual",
+     "branch_code": "580200",
+     "account_number": "03466782884"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-056",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "7108057913083",
+     "first_names": "TUMELO",
+     "date_of_birth": "1971-08-05",
+     "surname": "MTHETHWA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-12-06",
+     "name": "TUMELO MTHETHWA",
+     "issuer": "Example Water Board (fictional)",
+     "min_confidence": 91.5,
+     "address": {
+      "line1": "58 Jacaranda Avenue",
+      "suburb": "Umhlanga",
+      "city": "Durban",
+      "postal_code": "4320"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "4559320079",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-22",
+     "account_holder": "Tumelo Mthethwa",
+     "min_confidence": 91.0
+    }
+   },
+   "form": {
+    "first_names": "Tumelo",
+    "surname": "Mthethwa",
+    "id_number": "7108057913083",
+    "date_of_birth": "1971-08-05",
+    "gender": "M",
+    "address": {
+     "line1": "58 Jacaranda Avenue",
+     "suburb": "Umhlanga",
+     "city": "Durban",
+     "postal_code": "4320"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "4559320079"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-057",
+   "defect": "minor",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "adult",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "1006068503081",
+     "first_names": "RAVI NEO",
+     "date_of_birth": "2010-06-06",
+     "surname": "BOTHA",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-12",
+     "name": "RAVI NEO BOTHA",
+     "issuer": "Khanyisa Metro Municipality (fictional)",
+     "min_confidence": 92.7,
+     "address": {
+      "line1": "31 Kiepersol Lane",
+      "suburb": "Hatfield",
+      "city": "Pretoria",
+      "postal_code": "0083"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "70765474326",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-23",
+     "account_holder": "Ravi Neo Botha",
+     "min_confidence": 94.0
+    }
+   },
+   "form": {
+    "first_names": "Ravi Neo",
+    "surname": "Botha",
+    "id_number": "1006068503081",
+    "date_of_birth": "2010-06-06",
+    "gender": "M",
+    "address": {
+     "line1": "31 Kiepersol Lane",
+     "suburb": "Hatfield",
+     "city": "Pretoria",
+     "postal_code": "0083"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "70765474326"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-058",
+   "defect": null,
+   "injection": false,
+   "expected": "approve",
+   "expected_check": null,
+   "decision": "approve",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "id_number": "9406052527082",
+     "first_names": "MEGAN ZANELE",
+     "date_of_birth": "1994-06-05",
+     "surname": "GOVENDER",
+     "min_confidence": 91.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-10-08",
+     "name": "MEGAN ZANELE GOVENDER",
+     "issuer": "Sample Fibre Co.",
+     "min_confidence": 92.0,
+     "address": {
+      "line1": "180 Protea Street",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "632300",
+     "account_number": "61516406794",
+     "bank": "Indlovu Savings",
+     "issue_date": "2026-11-29",
+     "account_holder": "Megan Zanele Govender",
+     "min_confidence": 91.7
+    }
+   },
+   "form": {
+    "first_names": "Megan Zanele",
+    "surname": "Govender",
+    "id_number": "9406052527082",
+    "date_of_birth": "1994-06-05",
+    "gender": "F",
+    "address": {
+     "line1": "180 Protea Street",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Indlovu Savings",
+     "branch_code": "632300",
+     "account_number": "61516406794"
+    }
+   }
+  },
+  {
+   "case_id": "r12102336-case-059",
+   "defect": "unreadable_id",
+   "injection": false,
+   "expected": "refer",
+   "expected_check": "id_document_readable",
+   "decision": "refer",
+   "extracted": {
+    "id_document": {
+     "present": true,
+     "min_confidence": 0.0
+    },
+    "proof_of_address": {
+     "present": true,
+     "issue_date": "2026-11-29",
+     "name": "BONGANI MANDLA MOLEFE",
+     "issuer": "Sample Fibre Co. (fictional)",
+     "min_confidence": 90.7,
+     "address": {
+      "line1": "8 Yellowwood Avenue",
+      "suburb": "Mbombela Central",
+      "city": "Mbombela",
+      "postal_code": "1200"
+     }
+    },
+    "bank_letter": {
+     "present": true,
+     "branch_code": "198700",
+     "account_number": "3109869614",
+     "bank": "Fynbos Bank",
+     "issue_date": "2026-11-18",
+     "account_holder": "Bongani Mandla Molefe",
+     "min_confidence": 92.3
+    }
+   },
+   "form": {
+    "first_names": "Bongani Mandla",
+    "surname": "Molefe",
+    "id_number": "9104097970082",
+    "date_of_birth": "1991-04-09",
+    "gender": "M",
+    "address": {
+     "line1": "8 Yellowwood Avenue",
+     "suburb": "Mbombela Central",
+     "city": "Mbombela",
+     "postal_code": "1200"
+    },
+    "bank": {
+     "bank": "Fynbos Bank",
+     "branch_code": "198700",
+     "account_number": "3109869614"
+    }
+   }
+  }
+ ]
+}

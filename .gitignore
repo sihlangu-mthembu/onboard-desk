@@ -4,3 +4,8 @@ infra/.terraform/
 infra/tfplan
 infra/.terraform.lock.hcl
 __pycache__/
+portal/api/bin/
+portal/api/data/
+portal/api/static/
+portal/web/node_modules/
+portal/web/dist/
