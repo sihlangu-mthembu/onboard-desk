@@ -26,6 +26,9 @@ from collections import defaultdict, deque
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+
+import telemetry
+from opentelemetry import trace
 from pydantic import BaseModel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,6 +43,7 @@ SIGNATURES = {b"\x89PNG": "png", b"\xff\xd8\xff": "jpeg", b"%PDF": "pdf"}
 DOCS = ("id_document", "proof_of_address", "bank_letter")
 
 app = FastAPI(title="Onboard Desk portal", version="1.0")
+telemetry.setup(app)
 # Demo cases are stateless: the signed case id carries the sample and start time, so any replica can rebuild the case.
 
 
@@ -97,8 +101,15 @@ def samples():
 
 def validate(case: dict) -> dict:
     """The deployed Go validator, run as a subprocess on the case JSON."""
-    out = subprocess.run([VALIDATOR], input=json.dumps(case), capture_output=True, text=True, timeout=10, check=True)
-    return json.loads(out.stdout)
+    with telemetry.tracer().start_as_current_span("rules.validate") as span:
+        span.set_attributes({"langfuse.observation.type": "tool", "gen_ai.tool.name": "fica_rules_engine",
+                             "case.id": case["case_id"], "case.documents": len(case.get("documents") or {})})
+        out = subprocess.run([VALIDATOR], input=json.dumps(case), capture_output=True, text=True, timeout=10, check=True)
+        result = json.loads(out.stdout)
+        span.set_attributes({"rules.decision": result["decision"], "rules.reasons": list(result.get("reasons") or []),
+                             "langfuse.observation.output": json.dumps({"decision": result["decision"],
+                                                                        "reasons": result.get("reasons") or []})})
+        return result
 
 
 def explain(reasons):
@@ -131,7 +142,9 @@ def create_demo_case(body: DemoCase, request: Request):
     if not r:
         raise HTTPException(404, "No such sample pack.")
     case_id = f"demo~{body.sample}~{int(time.time() * 1000)}~{uuid.uuid4().hex[:6]}"
-    demo_case(case_id)  # run the rules once now so a broken pack fails here, not on the first poll
+    trace.get_current_span().set_attributes({"case.id": case_id, "case.sample": body.sample})
+    # run the rules now (traced as the case's rules step); later polls reuse the cached decision
+    validate({"case_id": case_id, "today": samples._today, "form": r["form"], "documents": r["extracted"]})
     return {"case_id": case_id, "token": make_token(case_id)}
 
 
@@ -226,12 +239,22 @@ def chat(body: Chat, request: Request, case_id: str = Depends(case_for)):
     message = body.message.strip()[:1000]
     if not message:
         raise HTTPException(422, "Type a question first.")
+    span = telemetry.tracer().start_span("assistant.reply", attributes={"case.id": case_id, "assistant.mode": MODE})
+    t0 = time.monotonic()
+    usage = {}
     if MODE == "live":
         import boto3
         r = boto3.client("lambda").invoke(FunctionName=os.environ.get("ASSISTANT_FUNCTION", "onboard-desk-assistant"),
                                           Payload=json.dumps({"case_id": case_id, "session_id": body.session_id[:64],
                                                               "message": message}).encode())
-        reply = json.loads(json.loads(r["Payload"].read())["body"]).get("reply") or "The assistant is unavailable right now."
+        body_out = json.loads(json.loads(r["Payload"].read())["body"])
+        reply = body_out.get("reply") or "The assistant is unavailable right now."
+        usage = body_out.get("usage") or {}
+        span.set_attributes({"langfuse.observation.type": "generation", "gen_ai.request.model": "eu.amazon.nova-lite-v1:0",
+                             "gen_ai.usage.input_tokens": usage.get("inputTokens", 0),
+                             "gen_ai.usage.output_tokens": usage.get("outputTokens", 0),
+                             "assistant.tool_calls": list(body_out.get("tool_calls") or []),
+                             "assistant.guardrail_intervened": bool(body_out.get("guardrail_intervened"))})
     else:
         c = demo_case(case_id)
         todo = explain(c["result"]["reasons"])
@@ -241,11 +264,19 @@ def chat(body: Chat, request: Request, case_id: str = Depends(case_for)):
             reply = "Your application is with our onboarding team. " + " ".join(t["text"] for t in todo)
         reply += " (Offline demo: this reply is built from your application's checks. The live assistant runs on Amazon Bedrock.)"
 
+    span.set_attribute("assistant.reply_ms", round((time.monotonic() - t0) * 1000))
+
     def stream():  # server-sent events, word by word, so the page can show the answer as it arrives
-        for i, word in enumerate(reply.split(" ")):
-            yield f"data: {json.dumps({'delta': ('' if i == 0 else ' ') + word})}\n\n"
-            time.sleep(0.02)
-        yield "data: [DONE]\n\n"
+        try:
+            for i, word in enumerate(reply.split(" ")):
+                if i == 0:
+                    span.set_attribute("stream.time_to_first_chunk_ms", round((time.monotonic() - t0) * 1000))
+                yield f"data: {json.dumps({'delta': ('' if i == 0 else ' ') + word})}\n\n"
+                time.sleep(0.02)
+            yield "data: [DONE]\n\n"
+            span.set_attributes({"stream.chunks": len(reply.split(" ")), "stream.total_ms": round((time.monotonic() - t0) * 1000)})
+        finally:
+            span.end()
 
     return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 

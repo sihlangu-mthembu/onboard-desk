@@ -48,6 +48,8 @@ jobs:
           (cd validator && go build -o ../portal/api/bin/validator .)
           pip install -q -r portal/api/requirements.txt pytest==8.4.2 httpx==0.28.1
           python -m pytest portal/tests -q
+      - name: Assistant tracing (real Strands loop, scripted model; spans, tokens, tool call, no personal data)
+        run: pip install -q -r agent/requirements.txt opentelemetry-sdk==1.46.1 && python tests/test_agent_tracing.py
       - name: Web app (type check, build, tests)
         working-directory: portal/web
         run: npm ci --no-audit --no-fund && npm run build && npm test
@@ -110,6 +112,50 @@ jobs:
           PY
       - if: failure()
         run: kubectl describe pods; kubectl logs -l app.kubernetes.io/instance=portal --tail=100
+
+  langfuse-tracing:
+    # Self-hosted Langfuse (official compose file); the portal and the assistant send OpenTelemetry spans to it,
+    # then the traces are read back through Langfuse's API.
+    needs: portal
+    runs-on: ubuntu-24.04
+    env:
+      LANGFUSE_INIT_ORG_ID: ci-org
+      LANGFUSE_INIT_ORG_NAME: CI
+      LANGFUSE_INIT_PROJECT_ID: onboard-desk
+      LANGFUSE_INIT_PROJECT_NAME: onboard-desk
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-ci-throwaway
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-ci-throwaway
+      LANGFUSE_INIT_USER_EMAIL: ci@example.com
+      LANGFUSE_INIT_USER_NAME: CI
+      LANGFUSE_INIT_USER_PASSWORD: ci-throwaway-password
+      TELEMETRY_ENABLED: "false"
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://localhost:3000/api/public/otel/v1/traces
+      OTEL_EXPORTER_OTLP_TRACES_HEADERS: "Authorization=Bearer sk-lf-ci-throwaway,langfuse-project-id=onboard-desk,x-langfuse-ingestion-version=4"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Langfuse
+        run: |
+          export NEXTAUTH_SECRET=$(openssl rand -hex 32) SALT=$(openssl rand -hex 16) ENCRYPTION_KEY=$(openssl rand -hex 32)
+          docker compose -f observability/docker-compose.yml up -d langfuse-web langfuse-worker
+          for i in $(seq 1 90); do curl -sf localhost:3000/api/public/health && break; sleep 5; done; echo
+          curl -sf localhost:3000/api/public/health
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Send traces from the portal and the assistant
+        run: |
+          (cd validator && go build -o ../portal/api/bin/validator .)
+          pip install -q -r portal/api/requirements.txt -r agent/requirements.txt pytest==8.4.2 httpx==0.28.1 opentelemetry-sdk==1.46.1
+          python -m pytest portal/tests/test_portal_tracing.py -q -s
+          python tests/test_agent_tracing.py
+      - name: Read the traces back from Langfuse
+        run: python observability/check_langfuse.py http://localhost:3000 pk-lf-ci-throwaway sk-lf-ci-throwaway
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: langfuse-check, path: langfuse-check.json, if-no-files-found: ignore }
+      - if: failure()
+        run: docker compose -f observability/docker-compose.yml logs --tail=80 langfuse-web langfuse-worker
 
   agentcore-runtime-package:
     runs-on: ubuntu-latest

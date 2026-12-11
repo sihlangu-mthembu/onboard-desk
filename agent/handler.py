@@ -6,6 +6,8 @@
 - Amazon Bedrock Guardrails: masks ID and account numbers, blocks prompt attacks, refuses requests to approve or
   change a decision. The assistant has no tool that changes anything.
 - AgentCore Memory keeps the conversation per client session (short-term events), when MEMORY_ID is set.
+- Tracing: when OTEL_EXPORTER_OTLP_ENDPOINT is set, Strands exports OpenTelemetry spans for the agent, each model call
+  (with token counts) and each tool call, to any OTLP backend (Langfuse, Jaeger, CloudWatch via the ADOT collector).
 
 Request body: {"case_id": "case-003", "session_id": "abc", "message": "Why is my application on hold?"}
 """
@@ -28,6 +30,10 @@ GATEWAY_URL = os.environ.get("GATEWAY_URL", "")
 GATEWAY_TOOL = os.environ.get("GATEWAY_TOOL", "cases___get_application_status")
 RETRY = Config(retries={"max_attempts": 8, "mode": "adaptive"})
 MAX_TOOL_CALLS = 3
+
+if os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT") or os.environ.get("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT"):
+    from strands.telemetry import StrandsTelemetry
+    StrandsTelemetry().setup_otlp_exporter()
 
 # What each failed check means for the client, in plain words. Code chooses these sentences, not the model.
 SYSTEM = """You are the onboarding assistant of an insurer. You talk to ONE client about THEIR application.
@@ -98,7 +104,8 @@ def remember(mem, actor, session, user_text, reply):
         pass
 
 
-def answer(case_id, session_id, message):
+def answer(case_id, session_id, message, model=None):
+    """model: any Strands model; defaults to Bedrock (tests pass a scripted model to run the loop offline)."""
     calls, sources = [], []
 
     @tool
@@ -120,8 +127,9 @@ def answer(case_id, session_id, message):
         model_args.update(guardrail_id=GUARDRAIL_ID, guardrail_version=GUARDRAIL_VERSION or "DRAFT",
                           guardrail_trace="enabled")
     mem = _memory()
-    agent = Agent(model=BedrockModel(**model_args), system_prompt=SYSTEM, tools=[get_my_application],
-                  messages=history(mem, case_id, session_id), callback_handler=None)
+    agent = Agent(model=model or BedrockModel(**model_args), system_prompt=SYSTEM, tools=[get_my_application],
+                  messages=history(mem, case_id, session_id), callback_handler=None,
+                  trace_attributes={"session.id": f"{case_id}:{session_id}", "langfuse.session.id": f"{case_id}:{session_id}"})
     t0 = time.time()
     result = agent(message)
     import re
@@ -130,7 +138,7 @@ def answer(case_id, session_id, message):
     stop = getattr(result, "stop_reason", "")
     remember(mem, case_id, session_id, message, reply)
     return {"reply": reply, "guardrail_intervened": stop == "guardrail_intervened", "tool_calls": calls, "tool_source": sources,
-            "seconds": round(time.time() - t0, 1)}
+            "seconds": round(time.time() - t0, 1), "usage": dict(result.metrics.accumulated_usage)}
 
 
 def speak(text):
