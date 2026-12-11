@@ -51,6 +51,16 @@ jobs:
       - name: Web app (type check, build, tests)
         working-directory: portal/web
         run: npm ci --no-audit --no-fund && npm run build && npm test
+      - name: Browser smoke test (the built page, served by the API)
+        run: |
+          cp -r portal/web/dist portal/api/static
+          pip install -q playwright==1.55.0 && python -m playwright install --with-deps chromium >/dev/null
+          (cd portal/api && SAMPLES=../../tests/fixtures/extractions_r12102336.json EXPLAIN=../../agent/explain.json \
+            uvicorn app:app --port 8000 &) && sleep 3
+          python portal/tests/browser_smoke.py http://localhost:8000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: portal-smoke, path: portal-smoke.png, if-no-files-found: ignore }
 
   helm-on-kind:
     needs: portal

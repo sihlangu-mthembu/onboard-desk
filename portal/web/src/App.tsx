@@ -98,7 +98,7 @@ function ChatPanel({ caseId, token, ready }: { caseId: string; token: string; re
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ block: "end" }), [msgs]);
+  useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs]);
   async function send(text: string) {
     if (!text.trim() || busy) return;
     setBusy(true);

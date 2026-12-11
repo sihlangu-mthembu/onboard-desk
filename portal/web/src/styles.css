@@ -28,7 +28,7 @@ select, input { font: inherit; padding: 8px 10px; border: 1px solid var(--line);
 .steps li.done::before { background: var(--teal); border-color: var(--teal); }
 .todo { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 14px 16px; }
 .todo li { margin: 6px 0; line-height: 1.45; }
-.chat { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 14px; position: sticky; top: 16px; }
+.chat { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 14px; position: sticky; top: 16px; margin-top: 28px; }
 .msgs { height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .msg { padding: 8px 11px; border-radius: 10px; line-height: 1.45; max-width: 92%; white-space: pre-wrap; }
 .msg.you { align-self: flex-end; background: var(--ink); color: #fff; }

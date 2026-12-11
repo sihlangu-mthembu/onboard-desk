@@ -112,6 +112,7 @@ Every push runs [`ci.yml`](.github/workflows/ci.yml); none of it needs an AWS ac
 | `tests/test_grounding.py` | On real OCR output, true values are found and altered ones are not |
 | `tests/test_replay_eval.py` | **Evaluation gate.** Replays the 60 extractions saved from live run r12102336 through the current rules and fails the build if any defective pack would be approved, any would be referred for the wrong reason, or clean straight-through drops below 90%. Checked by loosening one rule (proof of address 93 → 400 days): 3 defective packs approved, build fails |
 | `portal/tests/test_api.py` | Tokens (missing, forged, another case's), rate limit, upload type/size/field checks, decisions from the Go engine, a hidden instruction does not approve, the chat stream ends cleanly |
+| `portal/tests/browser_smoke.py` | In Chromium: start a referred sample case, see its reason, get a streamed reply; fails on any page error (it caught a React effect bug that blanked the page) |
 | Helm on kind | Lint, render in both modes (live refuses to render without its settings), install the image on a kind cluster with 2 replicas, `helm test`, and a case started on one pod read on the other |
 | AgentCore Runtime package | The arm64 container answers the Runtime contract (`/ping`, `/invocations`) |
 | `eval/run_eval.py` | The deployed stack end to end (results above) |
