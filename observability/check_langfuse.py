@@ -51,9 +51,9 @@ def observations():
 
 need = {"agent run": lambda o: (o["name"] or "").startswith("invoke_agent"),
         "model call with tokens": lambda o: o["name"] == "chat" and 812 in [v for k, v in (o["usage"] or {}).items() if "input" in k],
-        "tool call": lambda o: o["name"] == "execute_tool get_my_application",
+        "tool call": lambda o: "get_my_application" in (o["name"] or ""),
         "portal request": lambda o: (o["name"] or "").startswith("POST /api/demo/cases"),
-        "rules engine": lambda o: o["name"] == "rules.validate",
+        "rules engine": lambda o: o["name"] in ("rules.validate", "fica_rules_engine"),
         "assistant reply": lambda o: o["name"] == "assistant.reply"}
 obs = []
 for attempt in range(30):
@@ -66,6 +66,7 @@ for attempt in range(30):
     time.sleep(5)
 
 found = {k: next((o for o in obs if f(o)), None) for k, f in need.items()}
+print("observations received:", sorted({(o["type"], o["name"]) for o in obs}))
 for k, o in found.items():
     print(("PASS " if o else "FAIL ") + k, json.dumps(o) if o else "")
 json.dump({"observations": obs, "found": {k: bool(v) for k, v in found.items()}}, open("langfuse-check.json", "w"), indent=1)

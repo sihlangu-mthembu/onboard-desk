@@ -101,6 +101,20 @@ Run it locally: `(cd validator && go build -o ../portal/api/bin/validator .)`, t
 `SAMPLES=tests/fixtures/extractions_r12102336.json EXPLAIN=agent/explain.json uvicorn app:app --app-dir portal/api`
 and `npm run dev` in `portal/web`.
 
+## Tracing and structured outputs
+
+- **OpenTelemetry tracing** ([`portal/api/telemetry.py`](portal/api/telemetry.py), [`agent/handler.py`](agent/handler.py)).
+  The portal records a span for each request, each run of the rules engine (decision, reason codes) and each assistant
+  reply (time to the first streamed chunk, total time, tokens in live mode). The assistant's Strands loop records the
+  agent run, every model call with input and output tokens, and every tool call. Spans go over OTLP to any backend: CI
+  starts a self-hosted **Langfuse** from its official compose file ([`observability/`](observability/)), sends the
+  traces, and reads them back through Langfuse's API. Spans never carry form values or document numbers (tested).
+- **Structured outputs** ([`worker/schemas.py`](worker/schemas.py)). Pydantic models define each page's fields: the
+  Bedrock tool schema is generated from them, and every value the model returns is validated before the grounding
+  check. A malformed value (an ID number with a letter in it, a date in the wrong format) is dropped and recorded, so
+  the case goes to a person. All 931 values from live run r12102336 pass.
+- **Model and system card:** [`MODEL_CARD.md`](MODEL_CARD.md).
+
 ## Tests
 
 Every push runs [`ci.yml`](.github/workflows/ci.yml); none of it needs an AWS account.
@@ -111,6 +125,10 @@ Every push runs [`ci.yml`](.github/workflows/ci.yml); none of it needs an AWS ac
 | `tests/test_rules_on_synthetic.py` | Given the values printed on the pages, the rules decide all 60 packs as expected. It found a real bug: bills print joined initials ("MS LT GOVENDER") |
 | `tests/test_grounding.py` | On real OCR output, true values are found and altered ones are not |
 | `tests/test_replay_eval.py` | **Evaluation gate.** Replays the 60 extractions saved from live run r12102336 through the current rules and fails the build if any defective pack would be approved, any would be referred for the wrong reason, or clean straight-through drops below 90%. Checked by loosening one rule (proof of address 93 → 400 days): 3 defective packs approved, build fails |
+| `tests/test_schemas.py` | Every value from the live run passes the Pydantic models; malformed IDs and dates are rejected with a reason; invented fields are ignored |
+| `tests/test_agent_tracing.py` | The assistant's real Strands loop, driven by a scripted model (no cloud): one agent span, a span per model call with token counts, a span for the tool call, no ID or account numbers |
+| `portal/tests/test_portal_tracing.py` | Request, rules-engine and assistant-reply spans in one trace, with stream timing, and no form values |
+| Langfuse in CI | Self-hosted Langfuse receives the portal's and the assistant's traces; the check reads them back through its API |
 | `portal/tests/test_api.py` | Tokens (missing, forged, another case's), rate limit, upload type/size/field checks, decisions from the Go engine, a hidden instruction does not approve, the chat stream ends cleanly |
 | `portal/tests/browser_smoke.py` | In Chromium: start a referred sample case, see its reason, get a streamed reply; fails on any page error (it caught a React effect bug that blanked the page) |
 | Helm on kind | Lint, render in both modes (live refuses to render without its settings), install the image on a kind cluster with 2 replicas, `helm test`, and a case started on one pod read on the other |
